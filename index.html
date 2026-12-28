@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selina - Mac 上的 Agent 助手</title>
+<meta name="application-name" content="Selina">
+<meta name="apple-mobile-web-app-title" content="Selina">
+<meta property="og:title" content="Selina - Mac 上的 Agent 助手">
 <meta name="description" content="Selina 是 Mac 上的 Agent 助手，会拆解任务并调用工具，完成资料检索、文件整理、文稿撰写、代码编写和定时任务。">
 <meta name="theme-color" content="#F0F1F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAIKElEQVR42pWXy49dxRHGf9Xd55z7vvNk7Bk/MGZM4gAChp3BBoKIJRZRFlYURSzJn5CtV9nFSnb5AxBiYUViwyISwRnhRSBWpGDsWMngZLAxQzz2zH3f8+iuLOZccjGYmJZaOufcvv19XdVVX5Xw4EMAVPXbF4lMHvWBN/2moap2aiMVEf0OZFFVKfeXkph/IAKqKsYY/YaT2nKaw4eBTeDwVxdsbgIQAF/Or1gmhCD3HkTuBS8XmFu3bv2o1Wr90Fr7PSOyqFA3xjgQu7efaHlKpp4V1IcQCoFBUL3tvb/W7Xb/uLy8/AcgTGF8/eQiwvr6+sHxePye/t+RquqwnGNVDd+6ejwev7e+vn5QRCbuAcBNW+PkyZPJ2traW0mSnAghFF9ayRg0S8WPuvh8jFdPCB4NBQiItVhrcdZgogoSzWCiRAnhy8uYJMmLa2trb508efJlIJt8d+XpjYiES5cuna7X6yeAXIRo4iHf3yEfdEjzgnT3NtnWJ/g7N9C0g6163HwNN38A03qManORKOqh8QKu0p4OiLxer584d+7caRF5e4Lppu/CysrKK4B6H0SMgCpF5zbjYZ/h7l1Gl/9EvvEBofcFkGESjzZzTC+F3UDHPspG7cesHHmWxbmMoshJ6vMgQvBBrDVaYrw9wXRTFCWOk2OAKCqikO/eZjTo0bvxT8YX38RvbyCxYFsGU3GYxGCrgqlDkILbuxkXr/2b7Y/28+pzD/PUI3co1FBvzKLsheUE4ysuKF8S6+x8+SJFv8t4MKB34x+M3v0dmn1BvM8QtTy2VmAcYASMYJxjkNf5dLTKtd6TfHxniUufW375E+HZR3cZmIRqtSoAJUYCpF8SKMMiRqQGoHlO1u/R39lmfPENCFtUDkUkiwm2ViFXS0YNUUWKLoUKN8eLXO0+wUb/GD3fZvuO8pt3hF/9LLDyUB/nYpy1lBixiIwnBCbmsGYvxvGDPuO0YPzxu4TdDeL9Eclik2TfUdLoCDd3WmxuJ2RZzozbxsmQ690lrnafZlDM0DQ5DefZ+Mzx+w8Mv3glxwwzqpWYEmOSZcWpKiJCs9k0Wv5QpDnjnS389Q/3aBlABUKg8Ibt8TLXBysMs4i67ZNIl3/1ZxiGefZHKRUdkwalkIiLVyJOP5VzOCpKX6ul2TT0eqjq//KA9lRUVQiBPFeyrQ1C7zZYR96xYAuCbuFaKYvAbLTETBRjpE4nbeCsYzUZUC2GaJGzI8LAVPhsB67dhP0PeTIPKELvGxNRv4xWT154wp0ttADE4QcW9TH5OMEtVFia6/H0wg26+UEMge2hY7EYEtKUfJwxEI9iqWLJc8fN/wSyPJDmoPeI5HQmJKiiPuCLAh0WUMyyd90toYiQcY200wQzR2vGk1SHeG+pFClDV9AVT4dAqh6nChoIIdAbFuR5oPBwrwq4e/QAVUEV1LcgP4CSgLWICBoDwRIKz16izjE+UCkyKHIyr3S8EAJkwTAOEDQgBMJEXfW+FmhMdBMxBuIlKHaAGIKAeEj7aDaCtIsOKgRj8b6GH+XkI88oFdLckHrYDZZeMECgUTEYYzByj0Z/zQJBoRQWZhcQmUMLUBWQAtIMHXUI5g6aK1DFe0M3hU5f2BkJw0zZKSzb3jIMEDllaa6GsxZnoQj3s0ADNIA6g7MOs28W36rjdwaICCZ3qKmAtWgYoKM++CHBRwzyiJ1xxCCFQQZ3C0M/GHKvLM5bjuyv4ZwldjAK0GhAv18SmNRw/X4/gHqx4JKYZLbB4NElxh/exKgnCYqkFVTbaK4EY9EiR8MQ7yukeWn+Qsi9QvBYDZw4FrEyV6US71lAUb+HtVcluani0WvQAkCqMdVhleTx/exuDim2dqnbjEowENqE3KICGjwaUkwA8QbvHSYINRVqhfDkcoXTz9RIkirNmkWBsIcxuQpqpgrI3Ac/2tNIi2vUaM21qT93gGGrzd08ZhAMvrCEtEEY1/AphCzH5BlRkWJCgQ2eepFydBZ++lKDfQtNms0Y5/Zyfgh+BOSTqmi6HkjzLL8re4TU1BOSrMHSIU/xMtx635Ft3aGpgYoEDEJAyRRUPU5znDdkROxfbnD8hYdYPrJAs1GjUbdMisY8y++WSiiAThPww+FgA3gBRRFw7RpVYOWIIW4lbP2tzu7GbVynS5SnoJ5ChTEGnKE5X+HA6jyHntrHzMIcjWadVjuaCL4CWmL4iSBN1wNcvnx5/dhjq6+ralmiQDRTQ5xlKYpptOt0frBA7/Mu2XafMMqwqjRrMXPzDRrLM7TmW1SqNerNCtVGNJXglKDI5cuX16cxZSoLmsOHD7ffu/D+u0cfOfTMTqdfoIiIoCCh8BTDjGyckxU5We4pvN+rWa3FRY7YRcSViKQWYZ1B9rwJgs62G+6T65/+9aUXn395c3OzIyKBKV0GkCRJso+ufvznx48/sba4uHCwVo1NXIlNFMUSJ4lUmlWpNmtSbzak2WxIq92S9kxL2jNNac82pTVbl3q7JpVKIkkSS7Uam1olNnEcmxs3PvvLr3977vXZdvvGlStXWF9f1681JmfOnLHnz583wMIbb7z56vePH3++2Ww94lw0J9ZUrRirgp3q/+7tLUDxQYNXH0ZFkd/t9brX/3716vuvvfbzd4DtM2fOhPPnz/v79nRnz541a2trUUkuAWaBZeBh4CiwGsfxKsSrcTkhLr+xWq55uPzPbLmHrK2tRWfPnjXfpbm0quouXLjgTp065coL66Z6xPtNB7hTp065CxcuOFV1U43ug3fHD9B+398N32H8F/aGeRAB48IaAAAAAElFTkSuQmCC">
 <script>document.documentElement.classList.add('js')</script>
 <style>/* Selina 官网 · ColorOS 官网式排版（COUI 17 设计规范 + Selina 2.1 配色） */
 
@@ -146,11 +149,11 @@ svg {
   inset: 0;
   border-radius: 50%;
   background: conic-gradient(from 0deg, #F2D184 25deg, #85A7EB 90deg, #C0A8D7 162deg, #E7A9C4 248deg, #E8B290 328deg, #F2D184 385deg);
-  -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 87%, #000 89.95%, #000 91.1%, rgba(0,0,0,0) 97%);
-  mask: radial-gradient(closest-side, rgba(0,0,0,0) 87%, #000 89.95%, #000 91.1%, rgba(0,0,0,0) 97%);
+  -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 76%, #000 81%, #000 83%, rgba(0,0,0,0) 93%);
+  mask: radial-gradient(closest-side, rgba(0,0,0,0) 76%, #000 81%, #000 83%, rgba(0,0,0,0) 93%);
   opacity: 0.36;
 }
-.app-icon .orb-ball { inset: 6.5%; border-radius: 50%; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24); }
+.app-icon .orb-ball { inset: 12%; border-radius: 50%; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24); }
 .app-icon .orb-wash {
   inset: 0;
   border-radius: 50%;
@@ -212,14 +215,8 @@ svg {
     linear-gradient(155deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.12) 100%),
     radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 80%, rgba(255, 255, 255, 0.22) 100%);
 }
+/* 头像（.orb-av）和普通光球、应用图标都是同一比例：球 76%、光环 76/81/83/93%，与 App 内 SelinaFlowingOrb 一致。 */
 .app-icon.orb-av { border-radius: 50%; background: none; box-shadow: none; }
-/* 头像沿用普通光球比例（球 76%、光环 76/81/83/93%），与 App 内 SelinaOrbAvatar 一致；
-   只有应用图标本体（.app-icon 与 .hero-appicon）改为 87% 大球 + 87/89.95/91.1/97% 细环。 */
-.app-icon.orb-av .orb-ball { inset: 12%; }
-.app-icon.orb-av .orb-halo {
-  -webkit-mask: radial-gradient(closest-side, rgba(0,0,0,0) 76%, #000 81%, #000 83%, rgba(0,0,0,0) 93%);
-  mask: radial-gradient(closest-side, rgba(0,0,0,0) 76%, #000 81%, #000 83%, rgba(0,0,0,0) 93%);
-}
 @media (prefers-reduced-motion: reduce) {
   .app-icon .orb-blob { animation: none; }
 }
@@ -3150,17 +3147,15 @@ svg.hi { fill: currentColor; stroke: none; }
     {
       "version": "2.1.5",
       "channel": "stable",
-      "build": "2026122903",
+      "build": "2026122904",
       "published_at": "2026-12-29",
-      "size_bytes": 583327632,
-      "sha256": "fd26c6e9c8723a96debdfa72c4e749ad211597d64cd80a98ae0d186cd2a8defc",
+      "size_bytes": 589232452,
+      "sha256": "a7b949958bc98b742bc93a700825a7fccdb89b76cea673949557133c96cbc17d",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.5/Selina-2.1.5.dmg",
-      "summary": "Selina 2.1.5 换上全新的品牌图标和会流动的品牌光球，App 内的头像与官网标志同步更新。",
+      "summary": "Selina 2.1.5 换上全新的品牌图标和会流动的品牌光球，软件更新正式支持在线更新。",
       "highlights": [
-        "新增 全新的品牌图标与流动品牌光球",
-        "新增 设置 → 关于 → 致谢单独成页，感谢全部公开组件",
-        "优化 光球只在关于、软件更新和新版本介绍页面流动，其余页面静态",
-        "优化 减弱动态效果时，光球停在静态的样子"
+        "新增 全新的品牌图标：白、黑两套液态玻璃底板，中间是会流动的品牌光球，外圈一道淡彩光环。",
+        "新增 正式支持在线更新，全新官网上线。"
       ],
       "sections": [
         {
@@ -3168,10 +3163,15 @@ svg.hi { fill: currentColor; stroke: none; }
           "items": [
             "新增 全新的品牌图标：白、黑两套液态玻璃底板，中间是会流动的品牌光球，外圈一道淡彩光环。",
             "新增 关于、软件更新和新版本介绍页面的品牌光球会缓缓流动，每次进入页面流动一次，随后回到静态的样子。",
-            "新增 官网标志换成新的品牌光球，并带有同样的流动动画。",
             "新增 设置 → 关于的致谢单独成页，列出 ChatGPT、DeepSeek Harness、Claude 以及华为、苹果、小米、OPPO 的设计参考与图标，并感谢所有公开组件、注明许可信息。",
             "优化 开启减弱动态效果或窗口不在前台时，光球停止流动。",
-            "优化 应用图标中间的光球放大，外圈光环改为与官网相同的细环。"
+            "优化 应用图标的外圈改为细光环，白、黑底板四周留出空隙。"
+          ]
+        },
+        {
+          "title": "软件更新",
+          "items": [
+            "新增 正式支持在线更新，全新官网上线。"
           ]
         }
       ]
