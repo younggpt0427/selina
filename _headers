@@ -1,0 +1,14 @@
+# Cloudflare Pages 响应头
+
+/updates/feed.json
+  Cache-Control: no-store
+  Access-Control-Allow-Origin: *
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
