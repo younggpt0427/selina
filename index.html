@@ -3151,7 +3151,7 @@ svg.hi { fill: currentColor; stroke: none; }
           <div><dt>版本</dt><dd data-feed-version>2.1.6</dd></div>
           <div><dt>发布日期</dt><dd data-feed-date>2026-12-29</dd></div>
           <div><dt>大小</dt><dd data-feed-size>569 MB</dd></div>
-          <div><dt>构建号</dt><dd data-feed-build>build 2026122909</dd></div>
+          <div><dt>构建号</dt><dd data-feed-build>build 2026122910</dd></div>
         </dl>
         <p class="dl-sha">SHA-256 <code data-feed-sha>1f02c0662b1eeb485c1ad66869b6f1060a705babc0089ab81e88895d8eaf483a</code></p>
         <p class="dl-notes">模型不随安装包分发。在「设置 → 模型管理」中下载本地模型或接入 API。</p>
@@ -3181,10 +3181,10 @@ svg.hi { fill: currentColor; stroke: none; }
     {
       "version": "2.1.6",
       "channel": "stable",
-      "build": "2026122909",
+      "build": "2026122910",
       "published_at": "2026-12-29",
-      "size_bytes": 596844113,
-      "sha256": "1f02c0662b1eeb485c1ad66869b6f1060a705babc0089ab81e88895d8eaf483a",
+      "size_bytes": 584685189,
+      "sha256": "bcdaac3dc2360fcb271980c2f98c11ad64446b9df668d182fbb5172b618a567d",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.6/Selina-2.1.6.dmg",
       "summary": "Selina 2.1.6 更新支持一键安装和增量下载，系统权限可直接申请自动化权限，智能体的浏览器、电脑操作与团队协作问题已修复。",
       "highlights": [
@@ -3210,7 +3210,11 @@ svg.hi { fill: currentColor; stroke: none; }
             "优化 从只读位置运行时，提示先将 Selina 移到「应用程序」后再更新。",
             "优化 侧栏设置按钮旁的更新图标缩小，点按直接打开软件更新页。",
             "新增 发现新版本时发送系统通知，可在更新设置中关闭。",
-            "新增 发现新版本时，设置顶栏显示「有软件更新可用」提示，点按进入软件更新页。"
+            "新增 发现新版本时，设置顶栏显示「有软件更新可用」提示，点按进入软件更新页。",
+            "修复 部分 macOS 设备上安装更新时提示「无法打开安装包」或更新被意外中断的问题。",
+            "修复 启动时本地服务尚未就绪，软件更新页不显示上次安装未完成原因的问题。",
+            "修复 安装意外中断后残留的安装状态，导致之后无法再次安装更新的问题。",
+            "优化 安装包不再附带「迁移 Selina 数据」脚本，启动时也不再自动迁移旧数据。"
           ]
         },
         {
