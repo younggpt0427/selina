@@ -3,10 +3,10 @@
     {
       "version": "2.1.7",
       "channel": "stable",
-      "build": "2026122913",
+      "build": "2026122914",
       "published_at": "2026-12-29",
-      "size_bytes": 591929810,
-      "sha256": "8122cea4082fa323c3cd00097ebe53ae70bd6a121b4b51ee939f06dd48d9916d",
+      "size_bytes": 595671113,
+      "sha256": "c2bcf52b7976ad66e4ccaa68f934deefe1550005ce8c77ae7b5420b1f93b0ef5",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7.dmg",
       "summary": "Selina 2.1.7 新增内置浏览器与预览标签页，对话中的链接默认用系统浏览器打开；代码块可以直接问 Selina、编辑并保存；软件更新页重新设计并支持增量更新。",
       "highlights": [
@@ -33,7 +33,9 @@
             "优化 下载进度与校验、安装提示直接显示在胶囊按钮内，胶囊悬浮在页面底部。",
             "优化 更新日志展开后重新显示配图。",
             "优化 去掉检查更新上方「上次检查」的时间提示。",
-            "优化 增量更新同时支持从上一版本和同一版本的上一构建号升级。"
+            "优化 增量更新同时支持从上一版本和同一版本的上一构建号升级。",
+            "新增 更新设置浮窗新增「只下载完整包」开关，开启后始终下载完整安装包。",
+            "优化 安装更新时若应用没有正常退出，会自动强制退出并继续安装，不再停在「正在更新」。"
           ]
         },
         {
@@ -90,22 +92,22 @@
           "from_version": "2.1.5",
           "from_build": "2026122905",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-from-2.1.5.delta.tar.xz",
-          "size_bytes": 10622376,
-          "sha256": "fb530fd0dabdd38fcebd863684836fa45cb2b07ae5afc857836587759e0f7c3b"
+          "size_bytes": 10611668,
+          "sha256": "59bd79b5a7244f25fe92f7b5d10ca62ff097f407ecf89d770f79a20d1aa2fda1"
         },
         {
           "from_version": "2.1.6",
           "from_build": "2026122910",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-from-2.1.6.delta.tar.xz",
-          "size_bytes": 10344024,
-          "sha256": "7e50e9483f7463dd23771c7ec9346646d51b933e25d5f79a6d15cecf0fb3a352"
+          "size_bytes": 10358932,
+          "sha256": "9ea8e91d90cdc6429cc5707cba87af1defbfa0aef428ea2aa4b79d00126a03cd"
         },
         {
           "from_version": "2.1.7",
-          "from_build": "2026122912",
-          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-2026122913-from-2.1.7-2026122912.delta.tar.xz",
-          "size_bytes": 9715552,
-          "sha256": "52a8fc2f4917b636f0429aa748e6181d7af276b4fcd18cc1182e46bc314e6806"
+          "from_build": "2026122913",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-2026122914-from-2.1.7-2026122913.delta.tar.xz",
+          "size_bytes": 9816436,
+          "sha256": "e7b16b8be5a839afd462e180a62b1a297ba8c0b02ce62b9f30b8e58e1283f08e"
         }
       ]
     },
