@@ -2580,7 +2580,7 @@ svg.hi { fill: currentColor; stroke: none; }
         <a class="btn-pill" href="#download">下载 macOS 版</a>
         <a class="btn-ghost" href="#changelog">查看更新日志</a>
       </p>
-      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>574 MB</span></p>
+      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>565 MB</span></p>
     </div>
 
     <div class="wrap hero-stage">
@@ -3150,10 +3150,10 @@ svg.hi { fill: currentColor; stroke: none; }
         <dl class="dl-specs">
           <div><dt>版本</dt><dd data-feed-version>2.1.7</dd></div>
           <div><dt>发布日期</dt><dd data-feed-date>2026-12-29</dd></div>
-          <div><dt>大小</dt><dd data-feed-size>574 MB</dd></div>
-          <div><dt>构建号</dt><dd data-feed-build>build 2026122912</dd></div>
+          <div><dt>大小</dt><dd data-feed-size>565 MB</dd></div>
+          <div><dt>构建号</dt><dd data-feed-build>build 2026122913</dd></div>
         </dl>
-        <p class="dl-sha">SHA-256 <code data-feed-sha>83e75777ce39bf37603224010a3af189c407a2b5eec999336d897529e03cb1be</code></p>
+        <p class="dl-sha">SHA-256 <code data-feed-sha>8122cea4082fa323c3cd00097ebe53ae70bd6a121b4b51ee939f06dd48d9916d</code></p>
         <p class="dl-notes">模型不随安装包分发。在「设置 → 模型管理」中下载本地模型或接入 API。</p>
       </div>
     </div>
@@ -3181,10 +3181,10 @@ svg.hi { fill: currentColor; stroke: none; }
     {
       "version": "2.1.7",
       "channel": "stable",
-      "build": "2026122912",
+      "build": "2026122913",
       "published_at": "2026-12-29",
-      "size_bytes": 601614930,
-      "sha256": "83e75777ce39bf37603224010a3af189c407a2b5eec999336d897529e03cb1be",
+      "size_bytes": 591929810,
+      "sha256": "8122cea4082fa323c3cd00097ebe53ae70bd6a121b4b51ee939f06dd48d9916d",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7.dmg",
       "summary": "Selina 2.1.7 新增内置浏览器与预览标签页，对话中的链接默认用系统浏览器打开；代码块可以直接问 Selina、编辑并保存；软件更新页重新设计并支持增量更新。",
       "highlights": [
@@ -3201,7 +3201,17 @@ svg.hi { fill: currentColor; stroke: none; }
             "优化 软件更新页：顶部显示版本卡片，下方显示软件版本与更新日志，底部固定胶囊按钮。",
             "优化 更新日志默认收起，只显示摘要。",
             "优化 下载、校验和安装改为胶囊进度条，下载与校验时带流光，下载时显示百分比和已下载大小。",
-            "优化 发现新版本、下载、校验、安装与失败重试都在同一页显示。"
+            "优化 发现新版本、下载、校验、安装与失败重试都在同一页显示。",
+            "修复 安装更新后应用没有退出、界面一直停在「正在更新」的问题。",
+            "修复 开启「退出时清除浏览数据」后退出应用会卡住的问题。",
+            "修复 安装没有完成时无法直接重试更新的问题。",
+            "优化 「有软件更新可用」提示移到设置侧栏的搜索框下方。",
+            "优化 软件更新页顶部的版本卡片改用流光背景，标题、版本号与图标居中显示。",
+            "优化 检查更新按钮改为彩色液态玻璃胶囊。",
+            "优化 下载进度与校验、安装提示直接显示在胶囊按钮内，胶囊悬浮在页面底部。",
+            "优化 更新日志展开后重新显示配图。",
+            "优化 去掉检查更新上方「上次检查」的时间提示。",
+            "优化 增量更新同时支持从上一版本和同一版本的上一构建号升级。"
           ]
         },
         {
@@ -3214,7 +3224,11 @@ svg.hi { fill: currentColor; stroke: none; }
             "新增 内置浏览器支持后退、前进、刷新、地址栏、在系统浏览器中打开和下载。",
             "新增 网页下载显示进度，可取消或重试，完成后可在访达中显示；文件保存到「下载」文件夹，重名时自动编号。",
             "新增 智能体开启「浏览器操作」后，可在当前网页标签页中打开网页、读取正文、点按和输入。",
-            "新增 浏览器与文件浏览设置位于「设置 → 智能体 → 对话」，分为「浏览器」和「文件浏览」两个分组。"
+            "新增 浏览器与文件浏览设置位于「设置 → 智能体 → 对话」，分为「浏览器」和「文件浏览」两个分组。",
+            "优化 预览标签页新增打开、切换与关闭的过渡动画，标签和页面不再生硬切换。",
+            "优化 浏览器新标签页改用 Selina 的空状态图标样式。",
+            "优化 代码文件预览的「打开方式」合并为一个下拉胶囊，可选择其他应用打开。",
+            "修复 侧边栏成果列表在窗口较窄时，文件名、大小与打开按钮显示不完整的问题。"
           ]
         },
         {
@@ -3251,11 +3265,25 @@ svg.hi { fill: currentColor; stroke: none; }
       ],
       "deltas": [
         {
+          "from_version": "2.1.5",
+          "from_build": "2026122905",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-from-2.1.5.delta.tar.xz",
+          "size_bytes": 10622376,
+          "sha256": "fb530fd0dabdd38fcebd863684836fa45cb2b07ae5afc857836587759e0f7c3b"
+        },
+        {
           "from_version": "2.1.6",
           "from_build": "2026122910",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-from-2.1.6.delta.tar.xz",
-          "size_bytes": 10340916,
-          "sha256": "4b1e74bda1fe58ae6cc18ad73322057759fa0a9318838abcaa0d4ae9a49b17ed"
+          "size_bytes": 10344024,
+          "sha256": "7e50e9483f7463dd23771c7ec9346646d51b933e25d5f79a6d15cecf0fb3a352"
+        },
+        {
+          "from_version": "2.1.7",
+          "from_build": "2026122912",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.7/Selina-2.1.7-2026122913-from-2.1.7-2026122912.delta.tar.xz",
+          "size_bytes": 9715552,
+          "sha256": "52a8fc2f4917b636f0429aa748e6181d7af276b4fcd18cc1182e46bc314e6806"
         }
       ]
     },
