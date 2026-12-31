@@ -2573,14 +2573,14 @@ svg.hi { fill: currentColor; stroke: none; }
   <section class="hero">
     <div class="wrap hero-copy">
       <span class="app-icon hero-appicon" aria-hidden="true"><i class="orb-halo"></i><i class="orb-ball"><i class="orb-wash"></i><i class="orb-blob b-orange"></i><i class="orb-blob b-pink"></i><i class="orb-blob b-purple"></i><i class="orb-blob b-blue"></i><i class="orb-blob b-yellow"></i><i class="orb-core"></i><i class="orb-gloss"></i></i></span>
-      <p class="hero-ver">Selina <span data-feed-version>2.1.7</span></p>
+      <p class="hero-ver">Selina <span data-feed-version>2.1.8</span></p>
       <h1>Mac 上的 Agent 助手</h1>
       <p class="hero-sub">拆解任务、调用工具，完成资料检索、文件整理、文稿撰写、代码编写和定时任务。</p>
       <p class="hero-actions">
         <a class="btn-pill" href="#download">下载 macOS 版</a>
         <a class="btn-ghost" href="#changelog">查看更新日志</a>
       </p>
-      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>568 MB</span></p>
+      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>572 MB</span></p>
     </div>
 
     <div class="wrap hero-stage">
@@ -3148,12 +3148,12 @@ svg.hi { fill: currentColor; stroke: none; }
           <a class="btn-pill btn-lg" href="#" data-download>下载 macOS 版</a>
         </div>
         <dl class="dl-specs">
-          <div><dt>版本</dt><dd data-feed-version>2.1.7</dd></div>
-          <div><dt>发布日期</dt><dd data-feed-date>2026-12-29</dd></div>
-          <div><dt>大小</dt><dd data-feed-size>568 MB</dd></div>
-          <div><dt>构建号</dt><dd data-feed-build>build 2026122914</dd></div>
+          <div><dt>版本</dt><dd data-feed-version>2.1.8</dd></div>
+          <div><dt>发布日期</dt><dd data-feed-date>2026-12-30</dd></div>
+          <div><dt>大小</dt><dd data-feed-size>572 MB</dd></div>
+          <div><dt>构建号</dt><dd data-feed-build>build 2026123031</dd></div>
         </dl>
-        <p class="dl-sha">SHA-256 <code data-feed-sha>c2bcf52b7976ad66e4ccaa68f934deefe1550005ce8c77ae7b5420b1f93b0ef5</code></p>
+        <p class="dl-sha">SHA-256 <code data-feed-sha>a33b8c70ea66f9aa3dbe43a6e5fb0a1443e1b82d5ecc8eae4729472eaaf9d709</code></p>
         <p class="dl-notes">模型不随安装包分发。在「设置 → 模型管理」中下载本地模型或接入 API。</p>
       </div>
     </div>
@@ -3178,6 +3178,105 @@ svg.hi { fill: currentColor; stroke: none; }
 
 <script type="application/json" id="feed-data">{
   "releases": [
+    {
+      "version": "2.1.8",
+      "channel": "stable",
+      "build": "2026123031",
+      "published_at": "2026-12-30",
+      "size_bytes": 600306281,
+      "sha256": "a33b8c70ea66f9aa3dbe43a6e5fb0a1443e1b82d5ecc8eae4729472eaaf9d709",
+      "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8.dmg",
+      "summary": "Selina 2.1.8 新增指向网页元素和预览内容提问，文件预览支持文件更新提示与原地修改，改用新版思考，执行计划并入思考过程，反馈可直接提交到 GitHub Issue。",
+      "highlights": [
+        "优化 应用启动、更新后首次打开和日常运行更流畅。",
+        "新增 浏览器与文件预览支持指向网页元素、图片或 PDF 提问，自动带入元素信息、截图、页面地址与文件路径。",
+        "优化 聊天和文件预览里的代码支持点击或拖动行号选择多行，再点行尾的问 Selina 把所选代码和行号一起带入输入框。",
+        "新增 反馈的问题方面改为必填，采用功能、界面、动画、性能与稳定性、资源与费用、安全与隐私、其他七类，逐级选择到具体功能或现象；反馈可直接提交到 GitHub 公开 Issue，可在反馈设置中开启一键创建并附带已脱敏的运行日志。"
+      ],
+      "sections": [
+        {
+          "title": "启动与性能",
+          "items": [
+            "优化 应用启动、更新后首次打开和日常运行更流畅。",
+            "优化 任务中断、暂停或刷新后继续时跳过已完成的步骤，不重复读取已读文件，恢复更快。",
+            "优化 多轮任务的思考内容与任务记录按先后顺序完整保留，回复流式输出更流畅，收起的思考过程不再占用界面排版。",
+            "优化 新对话发送问题后立即开始回答，点按停止后立即断开正在进行的模型请求。"
+          ]
+        },
+        {
+          "title": "浏览器与预览",
+          "items": [
+            "新增 浏览器与文件预览支持指向网页元素、图片或 PDF 提问，自动带入元素信息、截图、页面地址与文件路径。",
+            "新增 文件被修改后，预览顶部提示「刷新以查看最新内容」。",
+            "优化 让 Selina 修改已有文件时直接写回原文件并自动备份、可撤销；每个对话保留自己的预览与浏览器标签页，切换页面或对话不丢失编辑内容、缩放与浏览进度；预览和浏览器面板的展开与收起跟随进程侧栏。"
+          ]
+        },
+        {
+          "title": "代码与对话",
+          "items": [
+            "优化 聊天和文件预览里的代码支持点击或拖动行号选择多行，再点行尾的问 Selina 把所选代码和行号一起带入输入框。",
+            "新增 新版思考：回答上方显示思考状态与耗时，点按可查看思考内容与操作详情，设置中的「新版思考」可随时切回原有样式。",
+            "优化 执行计划并入思考过程：模型思考、新增任务与任务执行结果按先后顺序显示在同一条时间线里，任务清单每一项都可向 Selina 询问，完成后显示为「执行结果」。",
+            "新增 效能档位改为低、中、高、最高四档，点按模型胶囊后在二级面板中选择档位并开关「思考」；本机模型最高档按高档执行并给出说明。",
+            "优化 API 模型与本机模型使用各自适配的效能与思考策略，不支持深度思考的模型会说明已按常规规划与校验执行；API 模型遇到限流或服务暂时不可用时按建议时间等待后自动重试，本机模型出错时直接提示，并在每次回答前按上下文窗口预留输出长度，长对话先省略较早内容，不再中断或截断。",
+            "修复 收起思考过程后又被自动展开、模型浮窗内容变宽或变窄时左右跳动，以及进程面板任务圆圈被裁切、长路径超出卡片边界等显示问题。"
+          ]
+        },
+        {
+          "title": "设置与反馈",
+          "items": [
+            "新增 反馈的问题方面改为必填，采用功能、界面、动画、性能与稳定性、资源与费用、安全与隐私、其他七类，逐级选择到具体功能或现象；反馈可直接提交到 GitHub 公开 Issue，可在反馈设置中开启一键创建并附带已脱敏的运行日志。",
+            "优化 关于页的开发者信息更新为 GitHub 昵称与头像，并可一键打开官网与 GitHub 页面。",
+            "新增 设置 → 智能体 → 对话新增默认关闭的「改动预览」开关，开启后可查看改动内容。",
+            "优化 「携带历史消息数」仅对本机模型生效，使用 API 模型时保留完整对话历史。",
+            "新增 新手引导选择模型时可以配置 API 模型，保存并切换后直接继续。"
+          ]
+        },
+        {
+          "title": "使用指南",
+          "items": [
+            "新增 使用指南新增文件预览、指向内容提问与中途插入指令等文章，并更新新版思考、效能档位、审批、改动预览与进程面板等文章的说明与示意图。"
+          ]
+        },
+        {
+          "title": "智能体",
+          "items": [
+            "新增 思考与执行过程以回合展示：思考摘要可展开，步骤与工具调用实时更新，失败可重试，高风险操作需先确认后才能执行。",
+            "优化 审批框精简为操作说明与「暂不执行」「允许并继续」；首次确认后，本次任务内的普通操作自动继续，破坏性、提权与高风险操作仍需逐项确认；自动继续在顶部显示进度，达到上限后可继续本次任务。",
+            "优化 进程面板更精简：任务行更紧凑，事件与上下文默认收起，任务标题只显示「运行命令」「读取文件」等短标签。",
+            "优化 工作区按日期和对话分组，只显示当前对话的文件；删除对话时同步清理该对话的附件、工作区文件、产物与执行记录。",
+            "新增 写代码、构建或修改项目时先检测 Git 仓库并查看当前分支与未提交改动；执行任务时可在输入框输入文字后点按按钮，中途插入指令并可附带图片或文件。",
+            "优化 针对上一轮结果提出修改意见时直接定位最小改动点并验证；重复读取同一文件或相同内容会被跳过，已读过的内容直接复用。",
+            "优化 只读探索与写入分开计步，达到只读上限时暂停，可继续执行写入、调整计划或结束任务；继续执行会接着暂停时的进度，暂停时说明原因并显示已修改的文件和验证结果；执行计划中的「需要权限」可展开，逐项授权或拒绝。",
+            "修复 点按停止后仍显示任务已完成的结果、向上翻看历史时新内容把对话拉回底部、刷新或切换对话后任务状态不一致，以及等待确认时反复弹出确认框、正文重复出现「等待你确认」的问题。",
+            "修复 反复调用相同或相近的工具、工具结果没有带入下一步、写代码时误报文件夹不存在、命令超时转入后台后后续命令停住，以及新对话读取旧对话的文件与记忆等问题。"
+          ]
+        }
+      ],
+      "deltas": [
+        {
+          "from_version": "2.1.6",
+          "from_build": "2026122910",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.6.delta.tar.xz",
+          "size_bytes": 11065564,
+          "sha256": "29c8762cab5c0de6ad17dbd3af19852225c8fe1e7495d2de57ca7e489959b17d"
+        },
+        {
+          "from_version": "2.1.7",
+          "from_build": "2026122914",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.7.delta.tar.xz",
+          "size_bytes": 10602992,
+          "sha256": "4da2e6624d704f1adcfa15fae6d3d842854d91b3185b9140d424a38cf54b25d6"
+        },
+        {
+          "from_version": "2.1.8",
+          "from_build": "2026123030",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-2026123031-from-2.1.8-2026123030.delta.tar.xz",
+          "size_bytes": 10501816,
+          "sha256": "8d7198c7843c824145bd973c6bf2c04050ea38131b553631552f687f2253ef16"
+        }
+      ]
+    },
     {
       "version": "2.1.7",
       "channel": "stable",
@@ -3354,44 +3453,6 @@ svg.hi { fill: currentColor; stroke: none; }
             "优化 应用内各处的 Selina 标志统一为光球加细光环的样式，光环的呼吸更克制。",
             "优化 品牌光球的光晕环更明显，流动时带轻微的呼吸感。",
             "优化 应用图标中间的光球改为与软件内一致的流动样式，白、黑液态玻璃底板不变。"
-          ]
-        }
-      ]
-    },
-    {
-      "version": "2.1.5",
-      "channel": "stable",
-      "build": "2026122905",
-      "published_at": "2026-12-29",
-      "size_bytes": 593242208,
-      "sha256": "2c159e421d28af6721df28d2f542444e30f3f3103450a96e7f96b14c9a7f42b0",
-      "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.5/Selina-2.1.5.dmg",
-      "summary": "Selina 2.1.5 换上全新的品牌图标和会流动的品牌光球，软件更新正式支持在线更新。",
-      "highlights": [
-        "新增 全新的品牌图标：白、黑两套液态玻璃底板，中间是会流动的品牌光球，外圈一道淡彩光环。",
-        "新增 正式支持在线更新，全新官网上线。"
-      ],
-      "sections": [
-        {
-          "title": "界面与交互",
-          "items": [
-            "新增 全新的品牌图标：白、黑两套液态玻璃底板，中间是会流动的品牌光球，外圈一道淡彩光环。",
-            "新增 关于、软件更新和新版本介绍页面的品牌光球会缓缓流动，每次进入页面流动一次，随后回到静态的样子。",
-            "新增 设置 → 关于的致谢单独成页，列出 ChatGPT、DeepSeek Harness、Claude 以及华为、苹果、小米、OPPO 的设计参考与图标，并感谢所有公开组件、注明许可信息。",
-            "优化 开启减弱动态效果或窗口不在前台时，光球停止流动。",
-            "优化 应用图标的外圈改为细光环，白、黑底板四周留出空隙。"
-          ]
-        },
-        {
-          "title": "软件更新",
-          "items": [
-            "新增 正式支持在线更新，全新官网上线。",
-            "新增 设置 → 软件更新可直接检查新版本，新版本页面展示版本号、更新内容、安装包大小、发布日期与更新通道。",
-            "新增 在应用内直接下载新版本，下载时显示实时进度与已下载大小，可随时取消；网络中断会自动重试，并从已下载的部分继续。",
-            "新增 下载完成后自动校验安装包，校验通过后即可重启并更新。",
-            "新增 设置 → 软件更新可开启自动检查更新、自动下载更新，并选择是否接收 Beta 版更新。",
-            "优化 发现新版本后可以选择稍后提醒，24 小时内自动检查不再弹出，手动检查仍会立即提示。",
-            "优化 无法连接更新服务时会提示检查网络，稍后可重新检查。"
           ]
         }
       ]
