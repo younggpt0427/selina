@@ -3,10 +3,10 @@
     {
       "version": "2.1.8",
       "channel": "stable",
-      "build": "2026123031",
+      "build": "2026123032",
       "published_at": "2026-12-30",
-      "size_bytes": 600306281,
-      "sha256": "a33b8c70ea66f9aa3dbe43a6e5fb0a1443e1b82d5ecc8eae4729472eaaf9d709",
+      "size_bytes": 595390128,
+      "sha256": "971b92c386196755e5cc755bf3e0c8bcfacd8f458bdc95b94979cc364eaf912b",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8.dmg",
       "summary": "Selina 2.1.8 新增指向网页元素和预览内容提问，文件预览支持文件更新提示与原地修改，改用新版思考，执行计划并入思考过程，反馈可直接提交到 GitHub Issue。",
       "highlights": [
@@ -71,7 +71,8 @@
             "优化 针对上一轮结果提出修改意见时直接定位最小改动点并验证；重复读取同一文件或相同内容会被跳过，已读过的内容直接复用。",
             "优化 只读探索与写入分开计步，达到只读上限时暂停，可继续执行写入、调整计划或结束任务；继续执行会接着暂停时的进度，暂停时说明原因并显示已修改的文件和验证结果；执行计划中的「需要权限」可展开，逐项授权或拒绝。",
             "修复 点按停止后仍显示任务已完成的结果、向上翻看历史时新内容把对话拉回底部、刷新或切换对话后任务状态不一致，以及等待确认时反复弹出确认框、正文重复出现「等待你确认」的问题。",
-            "修复 反复调用相同或相近的工具、工具结果没有带入下一步、写代码时误报文件夹不存在、命令超时转入后台后后续命令停住，以及新对话读取旧对话的文件与记忆等问题。"
+            "修复 反复调用相同或相近的工具、工具结果没有带入下一步、写代码时误报文件夹不存在、命令超时转入后台后后续命令停住，以及新对话读取旧对话的文件与记忆等问题。",
+            "修复 API 模型在确认权限后提示「模型没有返回内容」的问题。"
           ]
         }
       ],
@@ -80,22 +81,22 @@
           "from_version": "2.1.6",
           "from_build": "2026122910",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.6.delta.tar.xz",
-          "size_bytes": 11065564,
-          "sha256": "29c8762cab5c0de6ad17dbd3af19852225c8fe1e7495d2de57ca7e489959b17d"
+          "size_bytes": 11120560,
+          "sha256": "a0c1f0cec9075ad0f8c895c3849aa9e4a253344b3e1b3e1c0b6c9e244dca46ad"
         },
         {
           "from_version": "2.1.7",
           "from_build": "2026122914",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.7.delta.tar.xz",
-          "size_bytes": 10602992,
-          "sha256": "4da2e6624d704f1adcfa15fae6d3d842854d91b3185b9140d424a38cf54b25d6"
+          "size_bytes": 10646600,
+          "sha256": "812db4c3fe0c4ab29c6d8bd37537aad3a85dc32c61857603c3182df0201f4172"
         },
         {
           "from_version": "2.1.8",
-          "from_build": "2026123030",
-          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-2026123031-from-2.1.8-2026123030.delta.tar.xz",
-          "size_bytes": 10501816,
-          "sha256": "8d7198c7843c824145bd973c6bf2c04050ea38131b553631552f687f2253ef16"
+          "from_build": "2026123031",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-2026123032-from-2.1.8-2026123031.delta.tar.xz",
+          "size_bytes": 10484872,
+          "sha256": "63f87625d48c420bf4fdf435d23257b318dbf7bb496a7ecaf1149731321822b0"
         }
       ]
     },
