@@ -1603,27 +1603,8 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .feature.reveal.is-in .switch.on::after { transform: translateX(0); }
 }
 
-/* ---------- 阅读进度 ---------- */
-.read-progress {
-  position: fixed;
-  top: var(--topbar);
-  left: 0;
-  right: 0;
-  z-index: 59;
-  height: 2px;
-  pointer-events: none;
-}
-.read-progress i {
-  display: block;
-  height: 100%;
-  background: var(--brand);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
 /* ---------- 全功能展示：静态与吸顶两套布局 ---------- */
 .showcase-sticky { display: flex; flex-direction: column; gap: 32px; }
-.showcase-progress { display: none; }
 .showcase-stage { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
 .showcase-items { display: flex; flex-direction: column; gap: 64px; }
 .showcase-item {
@@ -1656,7 +1637,7 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
 }
 .sc-visual { min-width: 0; transform-origin: 50% 50%; will-change: transform; }
 
-.showcase.is-live { height: calc(var(--scenes, 8) * 86vh + 100vh); }
+.showcase.is-live { height: calc(200vh - var(--topbar)); }
 .showcase.is-live .showcase-sticky {
   position: sticky;
   top: var(--topbar);
@@ -1664,24 +1645,7 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   max-width: var(--wrap);
   margin: 0 auto;
   padding: 12px 28px 14px;
-  gap: 10px;
-}
-.showcase.is-live .showcase-progress {
-  display: block;
-  position: relative;
-  flex: none;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--line);
-  overflow: hidden;
-}
-.showcase.is-live .showcase-progress i {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--brand);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
+  gap: 12px;
 }
 .showcase.is-live .showcase-stage {
   position: relative;
@@ -2131,7 +2095,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .showcase.is-live { height: auto; }
   .showcase.is-live .showcase-sticky { position: static; height: auto; }
   .js .hero-intro, .js .hero-frame, .js .hero-stage { transform: none !important; opacity: 1 !important; }
-  .read-progress { display: none; }
 }
 
 /* ---------- 响应式 ---------- */
@@ -2368,7 +2331,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
 
     <div class="showcase" id="showcase" data-scenes="8">
       <div class="showcase-sticky">
-        <div class="showcase-progress" aria-hidden="true"><i></i></div>
         <div class="showcase-stage">
           <div class="showcase-items">
 
@@ -3296,6 +3258,10 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     return t * t * (3 - 2 * t);
   }
 
+  function nowMs() {
+    return window.performance && window.performance.now ? window.performance.now() : Date.now();
+  }
+
   function initShowcase() {
     var section = document.getElementById('showcase');
     if (!section || !window.requestAnimationFrame) return;
@@ -3303,7 +3269,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     var sticky = section.querySelector('.showcase-sticky');
     var items = Array.prototype.slice.call(section.querySelectorAll('.showcase-item'));
     var navButtons = Array.prototype.slice.call(section.querySelectorAll('.showcase-nav button'));
-    var progressBar = section.querySelector('.showcase-progress i');
     var count = items.length;
     if (!sticky || count < 2) return;
 
@@ -3320,17 +3285,25 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     var desktop = window.matchMedia('(min-width: 901px)');
     var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     var live = false;
-    var current = 0;
-    var target = 0;
-    var rafId = 0;
-    var scrollTicking = false;
+    var index = 0;
+    var display = 0;
+    var animRaf = 0;
+    var animating = false;
+    var scrollRaf = 0;
+    var leaving = false;
+    var lastWheelAt = 0;
     var lastActive = -1;
     var lastNav = -1;
+    var WHEEL_GAP = 110;
 
     function topbarHeight() {
       var styles = window.getComputedStyle(document.documentElement);
       var value = parseFloat(styles.getPropertyValue('--topbar'));
       return isFinite(value) ? value : 60;
+    }
+
+    function easeOutQuart(x) {
+      return 1 - Math.pow(1 - x, 4);
     }
 
     function resetRows() {
@@ -3343,7 +3316,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
         if (row.copy) row.copy.style.transform = '';
         if (row.visual) row.visual.style.transform = '';
       }
-      if (progressBar) progressBar.style.transform = '';
       for (var j = 0; j < navButtons.length; j += 1) {
         navButtons[j].classList.remove('is-current');
         navButtons[j].removeAttribute('aria-current');
@@ -3352,9 +3324,9 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
       lastNav = -1;
     }
 
-    function render(progress) {
-      var t = progress * (count - 1);
-      var active = Math.round(t);
+    function render(t) {
+      display = t;
+      var active = clamp(Math.round(t), 0, count - 1);
       if (active !== lastActive) {
         lastActive = active;
         for (var n = 0; n < rows.length; n += 1) {
@@ -3374,7 +3346,7 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
       for (var i = 0; i < rows.length; i += 1) {
         var row = rows[i];
         var local = t - i;
-        if (local <= -0.7 || local >= 0.7) {
+        if (local <= -1.02 || local >= 1.02) {
           if (row.item.style.visibility !== 'hidden') {
             row.item.style.visibility = 'hidden';
             row.item.style.opacity = '0';
@@ -3382,62 +3354,201 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
           continue;
         }
 
-        var enter = smoothstep(-0.65, -0.35, local);
-        var exit = 1 - smoothstep(0.35, 0.65, local);
-        var opacity = Math.min(enter, exit);
         var incoming = local < 0;
-        var away = incoming ? 1 - enter : 1 - exit;
+        var amount = incoming ? smoothstep(-1, 0, local) : 1 - smoothstep(0, 1, local);
+        var away = 1 - amount;
+        var opacity = amount;
 
-        var itemY = incoming ? 52 * away : -36 * away;
-        var itemScale = incoming ? 0.958 + 0.042 * enter : 1 + 0.038 * away;
-        var copyY = incoming ? 18 * away : -12 * away;
-        var visualY = incoming ? 36 * away : -22 * away;
-        var visualScale = incoming ? 0.93 + 0.07 * enter : 1 + 0.04 * away;
+        var itemY = incoming ? 44 * away : -32 * away;
+        var itemScale = incoming ? 0.952 + 0.048 * amount : 1 + 0.038 * away;
+        var copyY = incoming ? 16 * away : -10 * away;
+        var visualY = incoming ? 30 * away : -20 * away;
+        var visualScale = incoming ? 0.925 + 0.075 * amount : 1 + 0.04 * away;
 
         row.item.style.opacity = opacity.toFixed(3);
-        row.item.style.visibility = opacity > 0.005 ? 'visible' : 'hidden';
+        row.item.style.visibility = opacity > 0.004 ? 'visible' : 'hidden';
         row.item.style.transform = 'translate3d(0, ' + itemY.toFixed(2) + 'px, 0) scale(' + itemScale.toFixed(4) + ')';
         if (row.copy) row.copy.style.transform = 'translate3d(0, ' + copyY.toFixed(2) + 'px, 0)';
         if (row.visual) row.visual.style.transform = 'translate3d(0, ' + visualY.toFixed(2) + 'px, 0) scale(' + visualScale.toFixed(4) + ')';
       }
-
-      if (progressBar) progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
     }
 
-    function measureTarget() {
-      var rect = section.getBoundingClientRect();
-      var viewport = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.bottom < -240 || rect.top > viewport + 240) return null;
-      var range = section.offsetHeight - sticky.offsetHeight;
-      if (range <= 0) return null;
-      return clamp((topbarHeight() - rect.top) / range, 0, 1);
+    function stopAnim() {
+      if (animRaf) {
+        window.cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+      animating = false;
     }
 
-    function tick() {
-      rafId = 0;
-      var diff = target - current;
-      current += diff * 0.18;
-      if (Math.abs(diff) < 0.0006) current = target;
-      render(current);
-      if (current !== target) rafId = window.requestAnimationFrame(tick);
+    function animateTo(dest) {
+      dest = clamp(dest, 0, count - 1);
+      if (dest === index && !animating) return;
+      index = dest;
+      if (animRaf) {
+        window.cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
+      var from = display;
+      var distance = Math.abs(dest - from);
+      if (distance < 0.001) {
+        animating = false;
+        render(dest);
+        return;
+      }
+      var duration = clamp(540 + Math.max(0, distance - 1) * 110, 540, 820);
+      var start = 0;
+      animating = true;
+      function frame(now) {
+        if (!live) {
+          animRaf = 0;
+          animating = false;
+          return;
+        }
+        if (!start) start = now;
+        var p = clamp((now - start) / duration, 0, 1);
+        var eased = easeOutQuart(p);
+        render(from + (dest - from) * eased);
+        if (p < 1) {
+          animRaf = window.requestAnimationFrame(frame);
+        } else {
+          animRaf = 0;
+          animating = false;
+          render(dest);
+        }
+      }
+      animRaf = window.requestAnimationFrame(frame);
     }
 
-    function kick() {
-      if (!live || rafId) return;
-      rafId = window.requestAnimationFrame(tick);
+    function stopScrollTween() {
+      if (scrollRaf) {
+        window.cancelAnimationFrame(scrollRaf);
+        scrollRaf = 0;
+      }
+      document.documentElement.style.scrollBehavior = '';
     }
 
-    function onScroll() {
-      if (!live || scrollTicking) return;
-      scrollTicking = true;
-      window.requestAnimationFrame(function () {
-        scrollTicking = false;
-        var next = measureTarget();
-        if (next === null) return;
-        target = next;
-        if (Math.abs(target - current) < 0.0004) return;
-        kick();
+    function tweenScroll(toY, duration, done) {
+      stopScrollTween();
+      var docEl = document.documentElement;
+      docEl.style.scrollBehavior = 'auto';
+      var fromY = window.pageYOffset || docEl.scrollTop || 0;
+      var delta = toY - fromY;
+      var startTime = 0;
+      function frame(now) {
+        if (!startTime) startTime = now;
+        var p = clamp((now - startTime) / duration, 0, 1);
+        var eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        window.scrollTo(0, fromY + delta * eased);
+        if (p < 1) {
+          scrollRaf = window.requestAnimationFrame(frame);
+        } else {
+          scrollRaf = 0;
+          docEl.style.scrollBehavior = '';
+          if (done) done();
+        }
+      }
+      scrollRaf = window.requestAnimationFrame(frame);
+    }
+
+    function leaveSection(direction) {
+      if (leaving) return;
+      leaving = true;
+      stopAnim();
+      render(index);
+
+      var topbar = topbarHeight();
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var parent = section.parentElement;
+      var targetY;
+      if (direction > 0) {
+        var next = parent ? parent.nextElementSibling : null;
+        while (next && next.nodeType !== 1) next = next.nextElementSibling;
+        if (next) {
+          targetY = next.getBoundingClientRect().top + scrollY - topbar;
+        } else {
+          targetY = section.getBoundingClientRect().bottom + scrollY - 16;
+        }
+      } else {
+        var anchor = parent || section;
+        targetY = anchor.getBoundingClientRect().top + scrollY - topbar;
+      }
+      targetY = Math.max(0, Math.round(targetY));
+      var distance = Math.abs(targetY - scrollY);
+      var duration = clamp(420 + distance * 0.16, 460, 760);
+      tweenScroll(targetY, duration, function () {
+        leaving = false;
+        lastWheelAt = 0;
       });
+    }
+
+    function step(direction) {
+      if (leaving) return;
+      if (direction > 0) {
+        if (index < count - 1) animateTo(index + 1);
+        else leaveSection(1);
+      } else if (direction < 0) {
+        if (index > 0) animateTo(index - 1);
+        else leaveSection(-1);
+      }
+    }
+
+    function isPinned() {
+      if (!live) return false;
+      var rect = section.getBoundingClientRect();
+      var top = topbarHeight();
+      var viewport = window.innerHeight || document.documentElement.clientHeight;
+      return rect.top <= top + 2 && rect.bottom >= viewport - 2;
+    }
+
+    function onWheel(event) {
+      if (!live) return;
+      var now = nowMs();
+      if (leaving) {
+        if (event.cancelable) event.preventDefault();
+        return;
+      }
+      if (!isPinned()) {
+        lastWheelAt = now;
+        return;
+      }
+      var unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? (window.innerHeight || 800) : 1;
+      var dy = event.deltaY * unit;
+      if (Math.abs(dy) < 0.5) return;
+      if (Math.abs(event.deltaX) > Math.abs(dy) * 1.4) return;
+      if (event.cancelable) event.preventDefault();
+      var gap = now - lastWheelAt;
+      lastWheelAt = now;
+      if (animating) return;
+      if (gap < WHEEL_GAP) return;
+      step(dy > 0 ? 1 : -1);
+    }
+
+    function onKeyDown(event) {
+      if (!live || leaving) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!isPinned()) return;
+      var target = event.target;
+      if (target && (target.isContentEditable || /^(input|textarea|select|button|a)$/i.test(target.tagName || ''))) return;
+      var direction = 0;
+      if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ' || event.code === 'Space') {
+        direction = event.shiftKey && (event.key === ' ' || event.code === 'Space') ? -1 : 1;
+      } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+        direction = -1;
+      }
+      if (!direction) return;
+      event.preventDefault();
+      step(direction);
+    }
+
+    for (var k = 0; k < navButtons.length; k += 1) {
+      (function (button, targetIndex) {
+        button.addEventListener('click', function () {
+          if (!live || leaving) return;
+          lastWheelAt = nowMs();
+          animateTo(targetIndex);
+        });
+      })(navButtons[k], k);
     }
 
     function setLive() {
@@ -3445,48 +3556,31 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
       if (shouldLive === live) return;
       live = shouldLive;
       section.classList.toggle('is-live', live);
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+      stopAnim();
+      stopScrollTween();
+      leaving = false;
       if (!live) {
         resetRows();
+        index = 0;
+        display = 0;
         return;
       }
-      var start = measureTarget();
-      current = start === null ? 0 : start;
-      target = current;
-      render(current);
+      index = 0;
+      display = 0;
+      render(0);
     }
 
-    for (var k = 0; k < navButtons.length; k += 1) {
-      (function (button, index) {
-        button.addEventListener('click', function () {
-          if (!live) return;
-          var rect = section.getBoundingClientRect();
-          var range = section.offsetHeight - sticky.offsetHeight;
-          if (range <= 0) return;
-          var top = window.scrollY + rect.top - topbarHeight();
-          var progress = count > 1 ? index / (count - 1) : 0;
-          window.scrollTo({
-            top: Math.round(top + progress * range),
-            behavior: 'smooth'
-          });
-        });
-      })(navButtons[k], k);
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKeyDown);
     window.addEventListener('resize', function () {
-      if (!live) {
-        setLive();
-        return;
+      setLive();
+      if (live && !animating && !leaving) render(index);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && animating) {
+        stopAnim();
+        render(index);
       }
-      var rect = section.getBoundingClientRect();
-      var range = section.offsetHeight - sticky.offsetHeight;
-      if (range <= 0) return;
-      target = clamp((topbarHeight() - rect.top) / range, 0, 1);
-      kick();
     });
 
     if (desktop.addEventListener) desktop.addEventListener('change', setLive);
@@ -3495,7 +3589,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     else if (reduceQuery.addListener) reduceQuery.addListener(setLive);
 
     setLive();
-    if (live) onScroll();
   }
 
   /* ---------- 首屏随滚动收拢 ---------- */
@@ -3554,43 +3647,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     else if (desktop.addListener) desktop.addListener(request);
     if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', request);
     else if (reduceQuery.addListener) reduceQuery.addListener(request);
-    update();
-  }
-
-  /* ---------- 阅读进度 ---------- */
-
-  function initReadProgress() {
-    if (!window.requestAnimationFrame) return;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-
-    var wrap = el('div', 'read-progress');
-    wrap.setAttribute('aria-hidden', 'true');
-    var bar = el('i');
-    wrap.appendChild(bar);
-    document.body.appendChild(wrap);
-
-    var ticking = false;
-    var last = -1;
-
-    function update() {
-      ticking = false;
-      var doc = document.documentElement;
-      var max = doc.scrollHeight - (window.innerHeight || doc.clientHeight);
-      var progress = max > 0 ? clamp((window.scrollY || 0) / max, 0, 1) : 0;
-      if (Math.abs(progress - last) < 0.0005) return;
-      last = progress;
-      bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-    }
-
-    function request() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request);
     update();
   }
 
@@ -3800,7 +3856,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     initParallax();
     initShowcase();
     initHeroScroll();
-    initReadProgress();
     loadFeed();
   });
 })();
