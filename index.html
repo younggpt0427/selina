@@ -862,14 +862,44 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
 .mv-step b { display: block; font-size: 12.5px; font-weight: 600; }
 .mv-step span { display: block; margin-top: 1px; color: var(--faint); font-size: 11px; line-height: 1.45; }
 
-/* 性能 */
+/* 性能：后台任务运行时切换 Selina 页面 */
 .perf-mock { display: flex; flex-direction: column; gap: 12px; }
-.perf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.perf-tile { padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
-.perf-tile b { display: block; font-size: 12.5px; font-weight: 620; }
-.perf-tile span { display: block; margin-top: 2px; color: var(--faint); font-size: 11px; line-height: 1.4; }
-.perf-lane { margin-top: 10px; height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
-.perf-lane i { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--brand); transform-origin: left center; }
+.perf-window { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--background); }
+.perf-top { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.perf-top .aw-traffic { padding: 0; gap: 5px; }
+.perf-top .aw-traffic i { width: 8px; height: 8px; }
+.perf-brand { display: flex; align-items: center; gap: 6px; }
+.perf-brand .app-icon { width: 18px; height: 18px; }
+.perf-brand b { font-size: 11.5px; font-weight: 620; }
+.perf-task { margin-left: auto; display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); font-size: 10.5px; }
+.perf-task b { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.perf-tag { flex: none; padding: 1px 6px; border-radius: 999px; background: var(--brand-weak); color: var(--brand); font-size: 9.5px; font-weight: 600; }
+.perf-spin { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-strong); border-top-color: var(--brand); }
+.perf-body { display: grid; grid-template-columns: 108px minmax(0, 1fr); min-height: 196px; }
+.perf-side { position: relative; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; background: var(--sidebar); border-right: 1px solid var(--line); }
+.perf-ind { position: absolute; left: 8px; right: 8px; top: 10px; height: 32px; border-radius: 8px; background: var(--active); z-index: 0; }
+.perf-side-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+.perf-side-row .aw-ic { width: 20px; height: 20px; border-radius: 6px; }
+.perf-side-row .aw-ic svg.hi { width: 12px; height: 12px; }
+.perf-main { min-width: 0; padding: 12px; }
+.perf-panes { display: flex; flex-direction: column; gap: 8px; }
+.perf-pane { display: flex; flex-direction: column; gap: 8px; }
+.perf-pane + .perf-pane { display: none; }
+.perf-pane .msearch { height: 34px; padding: 0 10px; border-radius: 10px; font-size: 12px; }
+.perf-pane .msearch kbd { padding: 1px 5px; font-size: 9.5px; }
+.perf-pane .mrow { padding: 7px 8px; gap: 9px; border-radius: 10px; }
+.perf-pane .file-tile { width: 30px; height: 30px; border-radius: 8px; }
+.perf-pane .file-tile svg.hi { width: 15px; height: 15px; }
+.perf-pane .mrow b { font-size: 11.5px; }
+.perf-pane .mrow span { font-size: 10.5px; }
+.perf-pane .mrow .mchip { padding: 2px 6px; font-size: 9.5px; }
+.perf-pane .skill-grid { gap: 7px; }
+.perf-pane .skill-card { padding: 10px; border-radius: 11px; }
+.perf-pane .skill-card-top { margin-bottom: 6px; gap: 6px; }
+.perf-pane .skill-card-top b { font-size: 11.5px; }
+.perf-pane .skill-card-top .ftile { width: 24px; height: 24px; border-radius: 7px; }
+.perf-pane .skill-card p { font-size: 10.5px; }
+.perf-pane .mtypes span { padding: 2px 7px; font-size: 10px; }
 
 /* 搜索框 */
 .msearch {
@@ -1103,6 +1133,54 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
 .pref-row p { margin: 1px 0 0; color: var(--faint); font-size: 11px; line-height: 1.4; }
 .pref-row > svg.hi { width: 15px; height: 15px; color: var(--faint); }
 
+/* Selina 外观预览卡（浅色 / 深色 / 自动） */
+.appearance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 5px 0 12px; }
+.appearance-tile { position: relative; min-width: 0; text-align: center; }
+.ap-preview { position: relative; height: 76px; border-radius: 12px; border: 1.5px solid var(--line); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ap-light { background: linear-gradient(145deg, #C2DBFA, #E6EDFC); }
+.ap-dark { background: linear-gradient(145deg, #17171A, #30323A); }
+.ap-auto { background: linear-gradient(135deg, #C2DBFA 0 49.5%, #1A1B20 50% 100%); }
+.ap-win { display: flex; width: 78%; height: 54px; border-radius: 7px; overflow: hidden; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); border: 1px solid rgba(0, 0, 0, 0.08); }
+.ap-win .ap-side { display: flex; flex-direction: column; gap: 4px; width: 30%; padding: 6px 4px; background: #F7F8FA; border-right: 1px solid rgba(0, 0, 0, 0.08); }
+.ap-win .ap-side i { height: 3px; border-radius: 99px; background: rgba(0, 0, 0, 0.14); }
+.ap-win .ap-side i:first-child { background: #0A59F7; width: 70%; }
+.ap-win .ap-body { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 6px; }
+.ap-win .ap-body i { height: 4px; border-radius: 99px; background: rgba(0, 0, 0, 0.1); }
+.ap-win .ap-body i:nth-child(2) { width: 76%; }
+.ap-win .ap-body i:nth-child(3) { width: 52%; background: rgba(10, 89, 247, 0.35); }
+.ap-win.is-dark { background: #1C1C1E; border-color: rgba(255, 255, 255, 0.1); box-shadow: 0 2px 7px rgba(0, 0, 0, 0.35); }
+.ap-win.is-dark .ap-side { background: #111113; border-color: rgba(255, 255, 255, 0.1); }
+.ap-win.is-dark .ap-side i { background: rgba(255, 255, 255, 0.18); }
+.ap-win.is-dark .ap-side i:first-child { background: #5F94FF; }
+.ap-win.is-dark .ap-body i { background: rgba(255, 255, 255, 0.14); }
+.ap-win.is-dark .ap-body i:nth-child(3) { background: rgba(95, 148, 255, 0.55); }
+.ap-auto .ap-win { position: absolute; width: 62%; height: 48px; }
+.ap-auto .ap-win:first-child { transform: translate(-14%, -9%); }
+.ap-auto .ap-win:last-child { transform: translate(14%, 10%); }
+.ap-label { display: block; margin-top: 7px; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+.appearance-tile.is-selected .ap-label { color: var(--text); font-weight: 600; }
+.appearance-tile.is-selected .ap-preview { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.ap-check { position: absolute; top: 63px; right: 3px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--brand); color: var(--brand-ink); border: 2px solid var(--surface); font-style: normal; }
+.ap-check svg.hi { width: 10px; height: 10px; }
+
+/* Selina 主题色色块（顺序与色值来自 SelinaAccentChoice） */
+.pref-swatch-block { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 5px 0 12px; }
+.pref-label { color: var(--muted); font-size: 12px; }
+.theme-swatches { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.theme-swatches .sw { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #FFFFFF; font-style: normal; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.theme-swatches .sw svg.hi { width: 10px; height: 10px; }
+.sw.multi { background: linear-gradient(135deg, #0A59F7, #8C55C2, #E55392, #E84026, #ED6F21, #D1A738, #64BB5C, #6E6E73); }
+.sw.blue { background: #0A59F7; }
+.sw.purple { background: #8C55C2; }
+.sw.pink { background: #E55392; }
+.sw.red { background: #E84026; }
+.sw.orange { background: #ED6F21; }
+.sw.yellow { background: #D1A738; }
+.sw.green { background: #64BB5C; }
+.sw.gray { background: #6E6E73; }
+.sw.custom { background: #0A59F7; }
+.sw.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px var(--text); }
+
 /* 权限确认与隐私 */
 .settings-card { padding: 4px 14px; border-radius: 15px; background: var(--surface); border: 1px solid var(--line); }
 .setting-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; }
@@ -1255,6 +1333,41 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ui-spin { to { transform: rotate(360deg); } }
   @keyframes ui-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @keyframes perf-pane-first {
+    0%, 26% { opacity: 1; transform: none; }
+    31%, 97.6% { opacity: 0; transform: translateX(-8px) scale(0.985); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes perf-pane-show {
+    0% { opacity: 0; transform: translateX(10px) scale(0.985); }
+    2%, 26% { opacity: 1; transform: none; }
+    31%, 100% { opacity: 0; transform: translateX(-8px) scale(0.985); }
+  }
+  @keyframes perf-ind {
+    0%, 28% { transform: translateY(0); }
+    33.3%, 61.3% { transform: translateY(68px); }
+    66.7%, 94.7% { transform: translateY(102px); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes perf-row-first {
+    0%, 28% { color: var(--brand); }
+    32%, 97% { color: var(--muted); }
+    100% { color: var(--brand); }
+  }
+  @keyframes perf-row-search {
+    0%, 30% { color: var(--muted); }
+    33.3%, 61.3% { color: var(--brand); }
+    66%, 100% { color: var(--muted); }
+  }
+  @keyframes perf-row-skills {
+    0%, 64% { color: var(--muted); }
+    66.7%, 94.7% { color: var(--brand); }
+    98%, 100% { color: var(--muted); }
+  }
+  @keyframes cf-safe {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(95, 148, 255, 0); }
+    50% { box-shadow: 0 0 0 3px rgba(95, 148, 255, 0.28); }
+  }
 
   /* 首屏窗口 */
   .js .hero .aw-user-msg { animation: hero-rise 440ms var(--ease-out) 420ms both; }
@@ -1277,8 +1390,8 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .download-card.reveal > *,
   .js .more-card.reveal .more-row {
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 340ms var(--ease-out), transform 340ms var(--ease-out);
+    transform: translateY(12px);
+    transition: opacity 360ms var(--ease-out), transform 400ms var(--ease-out);
   }
   .js .feature.reveal.is-in .feature-copy > *,
   .js .sec-head.reveal.is-in > *,
@@ -1303,11 +1416,31 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .more-card.reveal .more-row:nth-child(4) { transition-delay: 150ms; }
   .js .more-card.reveal .more-row:nth-child(5) { transition-delay: 200ms; }
 
+  /* 演示面板整体入场 */
+  .js .feature.reveal .feature-visual {
+    opacity: 0;
+    transform: translateY(20px) scale(0.972);
+    transition: opacity 520ms var(--ease-out) 90ms, transform 680ms var(--ease-out) 90ms;
+  }
+  .js .feature.reveal.is-in .feature-visual { opacity: 1; transform: none; }
+  .js .feature.reveal .feature-copy > .ftile {
+    transform: translateY(10px) scale(0.86);
+    transition: opacity 320ms var(--ease-out), transform 520ms var(--ease-out);
+  }
+  .js .feature.reveal.is-in .feature-copy > .ftile { transform: none; }
+  .js .privacy-facts.reveal .privacy-fact .ftile {
+    transform: scale(0.82);
+    transition: transform 420ms var(--ease-out) 100ms;
+  }
+  .js .privacy-facts.reveal.is-in .privacy-fact .ftile { transform: none; }
+  .js .privacy-facts.reveal .privacy-fact:nth-child(2) .ftile { transition-delay: 170ms; }
+  .js .privacy-facts.reveal .privacy-fact:nth-child(3) .ftile { transition-delay: 240ms; }
+
   /* 演示面板内的层级入场 */
   .js .feature.reveal .mvis > *,
   .js .feature.reveal .cf-card > * {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
     transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out);
   }
   .js .feature.reveal.is-in .mvis > *,
@@ -1333,8 +1466,8 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .feature.reveal .setting-row,
   .js .feature.reveal .cf-list span {
     opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+    transform: translateY(7px);
+    transition: opacity 320ms var(--ease-out), transform 340ms var(--ease-out);
   }
   .js .feature.reveal.is-in .mv-step,
   .js .feature.reveal.is-in .mlist .mrow,
@@ -1347,6 +1480,8 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
     opacity: 1;
     transform: none;
   }
+  .js .feature.reveal .mv-step .mv-dot { transform: scale(0.7); transition: transform 340ms var(--ease-out) 60ms; }
+  .js .feature.reveal.is-in .mv-step .mv-dot { transform: none; }
   .js .feature.reveal .agent-mock .mv-step:nth-child(1) { transition-delay: 150ms; }
   .js .feature.reveal .agent-mock .mv-step:nth-child(2) { transition-delay: 230ms; }
   .js .feature.reveal .agent-mock .mv-step:nth-child(3) { transition-delay: 310ms; }
@@ -1369,7 +1504,6 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .feature.reveal .pref-mock .pref-row { transition-delay: 140ms; }
   .js .feature.reveal .pref-mock .pref-row:nth-child(3) { transition-delay: 200ms; }
   .js .feature.reveal .pref-mock .pref-row:nth-child(4) { transition-delay: 260ms; }
-  .js .feature.reveal .pref-mock .pref-card:nth-child(2) .pref-row { transition-delay: 360ms; }
   .js .feature.reveal .permission-mock .setting-row { transition-delay: 150ms; }
   .js .feature.reveal .permission-mock .setting-row:nth-child(2) { transition-delay: 220ms; }
   .js .feature.reveal .permission-mock .setting-row:nth-child(3) { transition-delay: 290ms; }
@@ -1380,12 +1514,85 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .js .feature.reveal.is-in .agent-mock .mv-step.is-run .mv-dot { animation: ui-pulse 1.8s ease-in-out 900ms infinite; }
   .js .feature.reveal.is-in .permission-mock .pm-state::before { animation: ui-pulse 1.8s ease-in-out 900ms infinite; }
 
-  /* 性能条 */
-  .js .feature.reveal .perf-lane i { transform: scaleX(0); transition: transform 520ms var(--ease-out); }
-  .js .feature.reveal.is-in .perf-lane i { transform: scaleX(1); }
-  .js .feature.reveal.is-in .perf-tile:nth-child(1) .perf-lane i { transition-delay: 220ms; }
-  .js .feature.reveal.is-in .perf-tile:nth-child(2) .perf-lane i { transition-delay: 300ms; }
-  .js .feature.reveal.is-in .perf-tile:nth-child(3) .perf-lane i { transition-delay: 380ms; }
+  /* 个性化：外观预览卡与主题色块 */
+  .js .feature.reveal .pref-mock .appearance-tile {
+    opacity: 0;
+    transform: translateY(8px) scale(0.93);
+    transition: opacity 300ms var(--ease-out), transform 420ms var(--ease-out);
+  }
+  .js .feature.reveal.is-in .pref-mock .appearance-tile { opacity: 1; transform: none; }
+  .js .feature.reveal.is-in .pref-mock .appearance-tile:nth-child(1) { transition-delay: 180ms; }
+  .js .feature.reveal.is-in .pref-mock .appearance-tile:nth-child(2) { transition-delay: 240ms; }
+  .js .feature.reveal.is-in .pref-mock .appearance-tile:nth-child(3) { transition-delay: 300ms; }
+  .js .feature.reveal .pref-mock .ap-check {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 180ms var(--ease-out) 540ms, transform 380ms var(--ease-out) 540ms;
+  }
+  .js .feature.reveal.is-in .pref-mock .ap-check { opacity: 1; transform: none; }
+  .js .feature.reveal .pref-mock .theme-swatches .sw {
+    opacity: 0;
+    transform: translateY(5px) scale(0.6);
+    transition: opacity 220ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw { opacity: 1; transform: none; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(1) { transition-delay: 270ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(2) { transition-delay: 300ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(3) { transition-delay: 330ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(4) { transition-delay: 360ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(5) { transition-delay: 390ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(6) { transition-delay: 420ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(7) { transition-delay: 450ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(8) { transition-delay: 480ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(9) { transition-delay: 510ms; }
+  .js .feature.reveal.is-in .pref-mock .theme-swatches .sw:nth-child(10) { transition-delay: 540ms; }
+  .js .feature.reveal .pref-mock .sw.on { box-shadow: none; }
+  .js .feature.reveal.is-in .pref-mock .sw.on {
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px var(--text);
+    transition: opacity 220ms var(--ease-out) 270ms, transform 320ms var(--ease-out) 270ms, box-shadow 280ms var(--ease-out) 820ms;
+  }
+  .js .feature.reveal .pref-mock .sw.on svg.hi { transform: scale(0.3); transition: transform 320ms var(--ease-out) 880ms; }
+  .js .feature.reveal.is-in .pref-mock .sw.on svg.hi { transform: none; }
+
+  /* 性能：窗口入场，后台任务运行时循环切换页面 */
+  .js .feature.reveal .mvis > .perf-window {
+    transform: translateY(16px) scale(0.975);
+    transition: opacity 480ms var(--ease-out) 60ms, transform 600ms var(--ease-out) 60ms;
+  }
+  .js .feature.reveal.is-in .mvis > .perf-window { transform: none; }
+  .js .feature.reveal .perf-panes { position: relative; min-height: 158px; }
+  .js .feature.reveal .perf-pane { position: absolute; inset: 0; display: flex; opacity: 0; }
+  .js .feature.reveal .perf-side-row:first-of-type { color: var(--brand); }
+  .js .feature.reveal.is-in .perf-spin { animation: ui-spin 900ms linear infinite; }
+  .js .feature.reveal.is-in .perf-pane { animation: perf-pane-show 7.8s var(--ease-out) infinite both; }
+  .js .feature.reveal.is-in .perf-pane:first-child { animation-name: perf-pane-first; }
+  .js .feature.reveal.is-in .perf-pane:nth-child(2) { animation-delay: 2600ms; }
+  .js .feature.reveal.is-in .perf-pane:nth-child(3) { animation-delay: 5200ms; }
+  .js .feature.reveal.is-in .perf-ind { animation: perf-ind 7.8s var(--ease-in-out) infinite both; }
+  .js .feature.reveal.is-in .perf-side .perf-side-row:nth-child(2) { animation: perf-row-first 7.8s var(--ease-in-out) infinite both; }
+  .js .feature.reveal.is-in .perf-side .perf-side-row:nth-child(4) { animation: perf-row-search 7.8s var(--ease-in-out) infinite both; }
+  .js .feature.reveal.is-in .perf-side .perf-side-row:nth-child(5) { animation: perf-row-skills 7.8s var(--ease-in-out) infinite both; }
+
+  /* 隐私：确认卡、清单与按钮 */
+  .js .feature.reveal .cf-card {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+    transition: opacity 460ms var(--ease-out) 80ms, transform 560ms var(--ease-out) 80ms;
+  }
+  .js .feature.reveal.is-in .cf-card { opacity: 1; transform: none; }
+  .js .feature.reveal .cf-card .cf-list span { transform: translateX(-12px); }
+  .js .feature.reveal.is-in .cf-card .cf-list span { transform: none; }
+  .js .feature.reveal .cf-card .cf-actions .cf-btn {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    transition: opacity 280ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+  .js .feature.reveal.is-in .cf-card .cf-actions .cf-btn { opacity: 1; transform: none; }
+  .js .feature.reveal.is-in .cf-card .cf-actions .cf-btn:nth-child(2) { transition-delay: 360ms; }
+  .js .feature.reveal.is-in .cf-card .cf-actions .cf-btn:nth-child(1) {
+    transition-delay: 430ms;
+    animation: cf-safe 2.8s ease-in-out 1100ms infinite;
+  }
 
   /* 权限开关 */
   .js .feature.reveal .switch.on::after {
@@ -1431,9 +1638,11 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
   .panel { padding: 16px; border-radius: 22px; }
   .feature-visual .panel { min-height: 0; }
   .skill-grid, .ws-grid { gap: 6px; }
-  .perf-tile { padding: 9px; }
-  .perf-tile b { font-size: 11.5px; }
-  .perf-tile span { font-size: 10.5px; }
+  .perf-body { grid-template-columns: 88px minmax(0, 1fr); }
+  .perf-side-row { padding: 0 6px; gap: 5px; font-size: 10.5px; }
+  .perf-main { padding: 10px; }
+  .pref-swatch-block { gap: 8px; }
+  .theme-swatches { gap: 5px; }
   .seg span { padding: 4px 6px; }
   .dl-left { flex-direction: column; align-items: flex-start; gap: 12px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
@@ -1615,15 +1824,46 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
         <div class="feature-visual">
           <div class="panel selina-ui">
             <div class="panel-inner">
-<div class="mvis perf-mock">
-  <div class="mv-head"><b>同时进行</b><span class="mv-tag ok">响应正常</span></div>
-  <div class="perf-grid">
-    <div class="perf-tile"><b>应用启动</b><span>更快打开</span><div class="perf-lane"><i></i></div></div>
-    <div class="perf-tile"><b>页面切换</b><span>不重复刷新</span><div class="perf-lane"><i></i></div></div>
-    <div class="perf-tile"><b>拖动与输入</b><span>即时响应</span><div class="perf-lane"><i></i></div></div>
+<div class="mvis perf-mock" aria-hidden="true">
+  <div class="perf-window">
+    <div class="perf-top">
+      <span class="aw-traffic"><i></i><i></i><i></i></span>
+      <span class="perf-brand"><span class="app-icon" aria-hidden="true"><i class="orb-halo"></i><i class="orb-ball"><i class="orb-wash"></i><i class="orb-blob b-orange"></i><i class="orb-blob b-pink"></i><i class="orb-blob b-purple"></i><i class="orb-blob b-blue"></i><i class="orb-blob b-yellow"></i><i class="orb-core"></i><i class="orb-gloss"></i></i></span><b>Selina</b></span>
+      <span class="perf-task"><i class="perf-spin"></i><b>整理第二季度报告</b><span class="perf-tag">运行中</span></span>
+    </div>
+    <div class="perf-body">
+      <aside class="perf-side">
+        <i class="perf-ind"></i>
+        <div class="perf-side-row"><span class="aw-ic ic-orange"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 3.84H9.01Q8.75 3.41 8.28 3.16Q7.8 2.91 7.29 2.91H4.36Q3.41 2.91 2.61 3.38Q1.81 3.86 1.34 4.66Q0.88 5.46 0.88 6.41V17.55Q0.88 18.5 1.34 19.31Q1.81 20.13 2.61 20.59Q3.41 21.05 4.36 21.05H19.68Q20.63 21.05 21.42 20.59Q22.22 20.12 22.69 19.31Q23.16 18.5 23.16 17.55V10.44Q23.16 9.24 22.41 8.29Q21.67 7.35 20.52 7.06Q20.27 5.67 19.2 4.75Q18.14 3.84 16.7 3.84ZM10.78 6.84 10.03 5.59H16.7Q17.41 5.59 17.95 5.97Q18.49 6.36 18.69 7.01H11.08Q10.98 7.01 10.94 7.01Q10.89 7.01 10.87 6.97Q10.84 6.93 10.78 6.84ZM19.65 19.27H4.36Q3.64 19.27 3.15 18.77Q2.66 18.27 2.66 17.55V6.41Q2.66 5.69 3.15 5.2Q3.64 4.71 4.36 4.71H7.29Q7.37 4.7 7.45 4.75Q7.53 4.79 7.56 4.86L9.3 7.73Q9.57 8.2 10.05 8.47Q10.54 8.74 11.08 8.74H19.68Q20.4 8.74 20.89 9.23Q21.38 9.72 21.38 10.44L21.36 17.55Q21.36 18.27 20.87 18.77Q20.38 19.27 19.65 19.27Z"/></svg></span><span>文件库</span></div><div class="perf-side-row"><span class="aw-ic ic-blue"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.06 8.35V4.85Q22.06 4.06 21.66 3.38Q21.27 2.71 20.61 2.31Q19.94 1.92 19.15 1.92H15.65Q14.86 1.92 14.18 2.31Q13.51 2.71 13.12 3.38Q12.72 4.06 12.72 4.85V8.35Q12.72 9.14 13.12 9.8Q13.51 10.47 14.18 10.87Q14.86 11.26 15.65 11.26H19.15Q19.94 11.26 20.61 10.87Q21.27 10.47 21.66 9.8Q22.06 9.14 22.06 8.35ZM20.23 4.85V8.35Q20.23 8.8 19.92 9.12Q19.61 9.43 19.15 9.43H15.65Q15.18 9.43 14.88 9.12Q14.57 8.8 14.57 8.35V4.85Q14.57 4.37 14.87 4.07Q15.17 3.77 15.65 3.77H19.15Q19.61 3.77 19.92 4.07Q20.23 4.37 20.23 4.85ZM22.06 19.13V15.62Q22.06 14.84 21.66 14.18Q21.27 13.51 20.61 13.12Q19.94 12.72 19.15 12.72H15.65Q14.86 12.72 14.18 13.12Q13.51 13.51 13.12 14.18Q12.72 14.84 12.72 15.62V19.13Q12.72 19.92 13.12 20.59Q13.51 21.27 14.18 21.66Q14.86 22.06 15.65 22.06H19.15Q19.94 22.06 20.61 21.66Q21.27 21.27 21.66 20.59Q22.06 19.92 22.06 19.13ZM20.23 15.62V19.13Q20.23 19.6 19.92 19.91Q19.61 20.21 19.15 20.21H15.65Q15.17 20.21 14.87 19.91Q14.57 19.6 14.57 19.13V15.62Q14.57 15.17 14.88 14.86Q15.18 14.54 15.65 14.54H19.15Q19.61 14.54 19.92 14.86Q20.23 15.17 20.23 15.62ZM11.28 19.13V15.62Q11.28 14.84 10.88 14.18Q10.49 13.51 9.82 13.12Q9.14 12.72 8.35 12.72H4.85Q4.06 12.72 3.39 13.12Q2.73 13.51 2.33 14.18Q1.94 14.84 1.94 15.62V19.13Q1.94 19.92 2.33 20.59Q2.73 21.27 3.39 21.66Q4.06 22.06 4.85 22.06H8.35Q9.14 22.06 9.82 21.66Q10.49 21.27 10.88 20.59Q11.28 19.92 11.28 19.13ZM9.43 15.62V19.13Q9.43 19.6 9.13 19.91Q8.83 20.21 8.35 20.21H4.85Q4.4 20.21 4.08 19.91Q3.77 19.6 3.77 19.13V15.62Q3.77 15.17 4.08 14.86Q4.4 14.54 4.85 14.54H8.35Q8.83 14.54 9.13 14.86Q9.43 15.17 9.43 15.62ZM11.28 8.35V4.85Q11.28 4.06 10.88 3.38Q10.49 2.71 9.82 2.31Q9.14 1.92 8.35 1.92H4.85Q4.06 1.92 3.39 2.31Q2.73 2.71 2.33 3.38Q1.94 4.06 1.94 4.85V8.35Q1.94 9.14 2.33 9.8Q2.73 10.47 3.39 10.87Q4.06 11.26 4.85 11.26H8.35Q9.14 11.26 9.82 10.87Q10.49 10.47 10.88 9.8Q11.28 9.14 11.28 8.35ZM9.43 4.85V8.35Q9.43 8.8 9.13 9.12Q8.83 9.43 8.35 9.43H4.85Q4.4 9.43 4.08 9.12Q3.77 8.8 3.77 8.35V4.85Q3.77 4.37 4.08 4.07Q4.4 3.77 4.85 3.77H8.35Q8.83 3.77 9.13 4.07Q9.43 4.37 9.43 4.85Z"/></svg></span><span>工作台</span></div><div class="perf-side-row"><span class="aw-ic ic-green"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 10.68Q19.3 8.33 18.12 6.33Q16.95 4.34 14.96 3.18Q12.96 2.02 10.61 2.02Q8.26 2.02 6.26 3.18Q4.27 4.34 3.1 6.33Q1.94 8.33 1.94 10.68Q1.94 13.03 3.1 15.02Q4.27 17.02 6.26 18.18Q8.26 19.34 10.61 19.34Q12.16 19.34 13.56 18.83Q14.96 18.32 16.11 17.38L20.47 21.72Q20.74 21.98 21.12 21.98Q21.5 21.98 21.77 21.72Q22.03 21.46 22.03 21.08Q22.03 20.69 21.77 20.42L17.4 16.07Q18.3 14.93 18.8 13.54Q19.3 12.16 19.3 10.68ZM10.61 3.84Q12.47 3.84 14.04 4.76Q15.61 5.68 16.53 7.25Q17.45 8.82 17.45 10.68Q17.45 12.54 16.53 14.11Q15.61 15.68 14.04 16.6Q12.47 17.52 10.61 17.52Q8.75 17.52 7.19 16.6Q5.63 15.68 4.71 14.11Q3.79 12.54 3.79 10.68Q3.79 8.82 4.71 7.25Q5.63 5.68 7.19 4.76Q8.75 3.84 10.61 3.84Z"/></svg></span><span>搜索</span></div><div class="perf-side-row"><span class="aw-ic ic-yellow"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 2.4Q4.69 3.37 4 4.08Q3.3 4.78 2.33 4.97Q2.14 5.02 2.14 5.21Q2.14 5.4 2.33 5.45Q3.3 5.64 4 6.33Q4.69 7.02 4.9 7.99Q4.94 8.18 5.14 8.18Q5.33 8.18 5.38 7.99Q5.56 7.02 6.26 6.32Q6.96 5.63 7.92 5.44Q8 5.41 8.04 5.35Q8.09 5.29 8.09 5.21Q8.09 5.02 7.92 4.97Q6.96 4.76 6.26 4.06Q5.56 3.37 5.38 2.41Q5.37 2.33 5.29 2.28Q5.22 2.23 5.14 2.23Q5.05 2.23 4.99 2.27Q4.93 2.32 4.9 2.4ZM16.62 2.47Q16.47 3.19 15.96 3.71Q15.45 4.22 14.75 4.36Q14.64 4.4 14.6 4.47Q14.56 4.54 14.61 4.61Q14.66 4.68 14.75 4.72Q15.45 4.86 15.96 5.37Q16.47 5.88 16.62 6.59Q16.66 6.68 16.73 6.73Q16.8 6.78 16.88 6.74Q16.96 6.7 17 6.59Q17.14 5.88 17.64 5.37Q18.14 4.86 18.87 4.72Q18.96 4.68 19.01 4.61Q19.05 4.54 19.02 4.47Q18.98 4.4 18.87 4.36Q18.14 4.2 17.64 3.7Q17.15 3.2 17 2.48Q16.99 2.42 16.95 2.38Q16.9 2.33 16.82 2.33Q16.67 2.33 16.62 2.47ZM5.19 14.31Q5.04 15.04 4.53 15.55Q4.02 16.07 3.32 16.21Q3.15 16.25 3.15 16.39Q3.15 16.52 3.32 16.56Q4.02 16.71 4.53 17.22Q5.04 17.73 5.19 18.44Q5.23 18.6 5.39 18.6Q5.52 18.6 5.56 18.43Q5.71 17.73 6.21 17.22Q6.71 16.71 7.44 16.56Q7.51 16.54 7.55 16.49Q7.59 16.44 7.59 16.39Q7.59 16.25 7.44 16.21Q6.71 16.04 6.21 15.54Q5.71 15.04 5.57 14.32Q5.56 14.27 5.51 14.22Q5.46 14.18 5.39 14.18Q5.31 14.18 5.26 14.21Q5.22 14.24 5.19 14.31ZM9.23 8.13 8.17 9.18Q7.67 9.7 7.67 10.44Q7.67 11.18 8.17 11.7L17.92 21.44Q18.43 21.96 19.16 21.96Q19.89 21.96 20.43 21.44L21.48 20.36Q21.83 20.04 21.95 19.57Q22.06 19.1 21.95 18.63Q21.83 18.16 21.48 17.84L11.77 8.13Q11.43 7.79 10.96 7.67Q10.49 7.56 10.03 7.67Q9.57 7.79 9.23 8.13ZM11.64 10.61 10.66 11.6 9.5 10.44 10.51 9.45ZM11.78 12.72 12.77 11.73 20.14 19.1 19.15 20.09Z"/></svg></span><span>技能</span></div>
+      </aside>
+      <div class="perf-main">
+        <div class="perf-panes">
+      <div class="perf-pane">
+        <div class="msearch"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 10.68Q19.3 8.33 18.12 6.33Q16.95 4.34 14.96 3.18Q12.96 2.02 10.61 2.02Q8.26 2.02 6.26 3.18Q4.27 4.34 3.1 6.33Q1.94 8.33 1.94 10.68Q1.94 13.03 3.1 15.02Q4.27 17.02 6.26 18.18Q8.26 19.34 10.61 19.34Q12.16 19.34 13.56 18.83Q14.96 18.32 16.11 17.38L20.47 21.72Q20.74 21.98 21.12 21.98Q21.5 21.98 21.77 21.72Q22.03 21.46 22.03 21.08Q22.03 20.69 21.77 20.42L17.4 16.07Q18.3 14.93 18.8 13.54Q19.3 12.16 19.3 10.68ZM10.61 3.84Q12.47 3.84 14.04 4.76Q15.61 5.68 16.53 7.25Q17.45 8.82 17.45 10.68Q17.45 12.54 16.53 14.11Q15.61 15.68 14.04 16.6Q12.47 17.52 10.61 17.52Q8.75 17.52 7.19 16.6Q5.63 15.68 4.71 14.11Q3.79 12.54 3.79 10.68Q3.79 8.82 4.71 7.25Q5.63 5.68 7.19 4.76Q8.75 3.84 10.61 3.84Z"/></svg><span>搜索 128 个文件</span><kbd>⌘K</kbd></div>
+        <div class="mlist">
+          <div class="mrow"><span class="file-tile ft-pdf"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 4.25V19.75Q2.81 20.68 3.28 21.46Q3.74 22.25 4.52 22.7Q5.3 23.16 6.22 23.16H17.76Q18.69 23.16 19.48 22.7Q20.26 22.25 20.73 21.46Q21.19 20.68 21.19 19.75V7.18L14.83 0.84H6.22Q5.3 0.84 4.52 1.3Q3.74 1.77 3.28 2.55Q2.81 3.34 2.81 4.25ZM14.88 6.45V3.38L18.6 7.1H15.5Q15.24 7.1 15.06 6.91Q14.88 6.72 14.88 6.45ZM4.63 19.75V4.25Q4.63 3.58 5.09 3.12Q5.55 2.66 6.22 2.66H13.06V6.48Q13.06 7.15 13.38 7.71Q13.7 8.26 14.25 8.58Q14.81 8.9 15.48 8.9H19.34V19.75Q19.34 20.42 18.88 20.88Q18.43 21.34 17.76 21.34H6.22Q5.55 21.34 5.09 20.88Q4.63 20.42 4.63 19.75ZM12.43 11.26Q12.43 10.89 12.16 10.62Q11.89 10.34 11.52 10.34H7.51Q7.17 10.34 6.89 10.62Q6.62 10.89 6.62 11.26Q6.62 11.63 6.89 11.89Q7.17 12.14 7.51 12.14H11.52Q11.89 12.14 12.16 11.89Q12.43 11.63 12.43 11.26ZM6.62 15.5Q6.62 15.87 6.89 16.13Q7.17 16.39 7.51 16.39H16.49Q16.86 16.39 17.12 16.13Q17.38 15.87 17.38 15.5Q17.38 15.13 17.12 14.88Q16.86 14.62 16.49 14.62H7.51Q7.17 14.62 6.89 14.88Q6.62 15.13 6.62 15.5Z"/></svg></span><div><b>2026 第二季度经营报告.pdf</b><span>第 12 页 · 6 月 30 日</span></div><span class="mchip hot">匹配 4 处</span></div>
+          <div class="mrow"><span class="file-tile ft-doc"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 4.25V19.75Q2.81 20.68 3.28 21.46Q3.74 22.25 4.52 22.7Q5.3 23.16 6.22 23.16H17.76Q18.69 23.16 19.48 22.7Q20.26 22.25 20.73 21.46Q21.19 20.68 21.19 19.75V7.18L14.83 0.84H6.22Q5.3 0.84 4.52 1.3Q3.74 1.77 3.28 2.55Q2.81 3.34 2.81 4.25ZM14.88 6.45V3.38L18.6 7.1H15.5Q15.24 7.1 15.06 6.91Q14.88 6.72 14.88 6.45ZM4.63 19.75V4.25Q4.63 3.58 5.09 3.12Q5.55 2.66 6.22 2.66H13.06V6.48Q13.06 7.15 13.38 7.71Q13.7 8.26 14.25 8.58Q14.81 8.9 15.48 8.9H19.34V19.75Q19.34 20.42 18.88 20.88Q18.43 21.34 17.76 21.34H6.22Q5.55 21.34 5.09 20.88Q4.63 20.42 4.63 19.75ZM12.43 11.26Q12.43 10.89 12.16 10.62Q11.89 10.34 11.52 10.34H7.51Q7.17 10.34 6.89 10.62Q6.62 10.89 6.62 11.26Q6.62 11.63 6.89 11.89Q7.17 12.14 7.51 12.14H11.52Q11.89 12.14 12.16 11.89Q12.43 11.63 12.43 11.26ZM6.62 15.5Q6.62 15.87 6.89 16.13Q7.17 16.39 7.51 16.39H16.49Q16.86 16.39 17.12 16.13Q17.38 15.87 17.38 15.5Q17.38 15.13 17.12 14.88Q16.86 14.62 16.49 14.62H7.51Q7.17 14.62 6.89 14.88Q6.62 15.13 6.62 15.5Z"/></svg></span><div><b>第二季度项目复盘.docx</b><span>文档 · 更新于 6 月 30 日</span></div><span class="mchip">文档</span></div>
+        </div>
+      </div>
+      <div class="perf-pane">
+        <div class="msearch"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.3 10.68Q19.3 8.33 18.12 6.33Q16.95 4.34 14.96 3.18Q12.96 2.02 10.61 2.02Q8.26 2.02 6.26 3.18Q4.27 4.34 3.1 6.33Q1.94 8.33 1.94 10.68Q1.94 13.03 3.1 15.02Q4.27 17.02 6.26 18.18Q8.26 19.34 10.61 19.34Q12.16 19.34 13.56 18.83Q14.96 18.32 16.11 17.38L20.47 21.72Q20.74 21.98 21.12 21.98Q21.5 21.98 21.77 21.72Q22.03 21.46 22.03 21.08Q22.03 20.69 21.77 20.42L17.4 16.07Q18.3 14.93 18.8 13.54Q19.3 12.16 19.3 10.68ZM10.61 3.84Q12.47 3.84 14.04 4.76Q15.61 5.68 16.53 7.25Q17.45 8.82 17.45 10.68Q17.45 12.54 16.53 14.11Q15.61 15.68 14.04 16.6Q12.47 17.52 10.61 17.52Q8.75 17.52 7.19 16.6Q5.63 15.68 4.71 14.11Q3.79 12.54 3.79 10.68Q3.79 8.82 4.71 7.25Q5.63 5.68 7.19 4.76Q8.75 3.84 10.61 3.84Z"/></svg><span><em>季度报告</em></span><kbd>⌘K</kbd></div>
+        <div class="mlist">
+          <div class="mrow"><span class="file-tile ft-pdf"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 4.25V19.75Q2.81 20.68 3.28 21.46Q3.74 22.25 4.52 22.7Q5.3 23.16 6.22 23.16H17.76Q18.69 23.16 19.48 22.7Q20.26 22.25 20.73 21.46Q21.19 20.68 21.19 19.75V7.18L14.83 0.84H6.22Q5.3 0.84 4.52 1.3Q3.74 1.77 3.28 2.55Q2.81 3.34 2.81 4.25ZM14.88 6.45V3.38L18.6 7.1H15.5Q15.24 7.1 15.06 6.91Q14.88 6.72 14.88 6.45ZM4.63 19.75V4.25Q4.63 3.58 5.09 3.12Q5.55 2.66 6.22 2.66H13.06V6.48Q13.06 7.15 13.38 7.71Q13.7 8.26 14.25 8.58Q14.81 8.9 15.48 8.9H19.34V19.75Q19.34 20.42 18.88 20.88Q18.43 21.34 17.76 21.34H6.22Q5.55 21.34 5.09 20.88Q4.63 20.42 4.63 19.75ZM12.43 11.26Q12.43 10.89 12.16 10.62Q11.89 10.34 11.52 10.34H7.51Q7.17 10.34 6.89 10.62Q6.62 10.89 6.62 11.26Q6.62 11.63 6.89 11.89Q7.17 12.14 7.51 12.14H11.52Q11.89 12.14 12.16 11.89Q12.43 11.63 12.43 11.26ZM6.62 15.5Q6.62 15.87 6.89 16.13Q7.17 16.39 7.51 16.39H16.49Q16.86 16.39 17.12 16.13Q17.38 15.87 17.38 15.5Q17.38 15.13 17.12 14.88Q16.86 14.62 16.49 14.62H7.51Q7.17 14.62 6.89 14.88Q6.62 15.13 6.62 15.5Z"/></svg></span><div><b>2026 第二季度经营报告.pdf</b><span>文件库 · 第 12 页</span></div><span class="mchip hot">文件</span></div>
+          <div class="mrow"><span class="file-tile ft-doc"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.52 11.59Q5.52 12.16 5.93 12.57Q6.34 12.98 6.91 12.98Q7.5 12.98 7.92 12.57Q8.33 12.16 8.33 11.59Q8.33 11.02 7.92 10.61Q7.5 10.2 6.91 10.2Q6.34 10.2 5.93 10.6Q5.52 11 5.52 11.59ZM5.07 18.14Q5.3 18.32 5.17 18.83Q5.03 19.34 4.7 20.16L4.52 20.59Q4.44 20.82 4.46 21.07Q4.47 21.33 4.64 21.5Q4.83 21.74 5.01 21.79Q5.19 21.84 5.5 21.79Q6.53 21.57 7.23 21.3Q7.93 21.02 8.67 20.64L8.73 20.6Q8.94 20.48 9.15 20.38Q9.37 20.28 9.53 20.26Q10.71 20.5 12 20.5Q14.79 20.5 17.18 19.27Q19.57 18.03 20.98 15.94Q22.39 13.84 22.39 11.35Q22.39 8.86 20.98 6.75Q19.57 4.65 17.18 3.42Q14.79 2.18 12 2.18Q9.21 2.18 6.83 3.42Q4.44 4.65 3.04 6.75Q1.63 8.86 1.63 11.35Q1.63 13.26 2.54 15.04Q3.46 16.82 5.07 18.14ZM12 3.96Q14.32 3.96 16.27 4.96Q18.22 5.95 19.36 7.64Q20.5 9.34 20.5 11.35Q20.5 13.36 19.36 15.05Q18.22 16.75 16.27 17.73Q14.32 18.72 12 18.72Q10.95 18.72 9.9 18.51Q9.46 18.41 9.07 18.54Q8.68 18.66 8.1 18.96Q7.14 19.42 6.76 19.6L6.78 19.56Q7.01 18.67 6.92 17.94Q6.82 17.2 6.19 16.73Q4.89 15.7 4.18 14.29Q3.48 12.88 3.48 11.35Q3.48 9.35 4.62 7.65Q5.76 5.95 7.72 4.96Q9.68 3.96 12 3.96ZM12 12.98Q12.59 12.98 12.99 12.57Q13.39 12.16 13.39 11.59Q13.39 11 12.99 10.6Q12.59 10.2 12 10.2Q11.43 10.2 11.02 10.6Q10.61 11 10.61 11.59Q10.61 12.16 11.02 12.57Q11.43 12.98 12 12.98ZM17.09 12.98Q17.68 12.98 18.08 12.57Q18.48 12.16 18.48 11.59Q18.48 11 18.08 10.6Q17.68 10.2 17.09 10.2Q16.52 10.2 16.11 10.6Q15.7 11 15.7 11.59Q15.7 12.16 16.11 12.57Q16.52 12.98 17.09 12.98Z"/></svg></span><div><b>整理第二季度报告</b><span>对话 · 刚刚</span></div><span class="mchip">对话</span></div>
+        </div>
+      </div>
+      <div class="perf-pane">
+        <div class="skill-grid">
+          <div class="skill-card"><div class="skill-card-top"><span class="ftile sm t-orange" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 4.25V19.75Q2.81 20.68 3.28 21.46Q3.74 22.25 4.52 22.7Q5.3 23.16 6.22 23.16H17.76Q18.69 23.16 19.48 22.7Q20.26 22.25 20.73 21.46Q21.19 20.68 21.19 19.75V7.18L14.83 0.84H6.22Q5.3 0.84 4.52 1.3Q3.74 1.77 3.28 2.55Q2.81 3.34 2.81 4.25ZM14.88 6.45V3.38L18.6 7.1H15.5Q15.24 7.1 15.06 6.91Q14.88 6.72 14.88 6.45ZM4.63 19.75V4.25Q4.63 3.58 5.09 3.12Q5.55 2.66 6.22 2.66H13.06V6.48Q13.06 7.15 13.38 7.71Q13.7 8.26 14.25 8.58Q14.81 8.9 15.48 8.9H19.34V19.75Q19.34 20.42 18.88 20.88Q18.43 21.34 17.76 21.34H6.22Q5.55 21.34 5.09 20.88Q4.63 20.42 4.63 19.75ZM12.43 11.26Q12.43 10.89 12.16 10.62Q11.89 10.34 11.52 10.34H7.51Q7.17 10.34 6.89 10.62Q6.62 10.89 6.62 11.26Q6.62 11.63 6.89 11.89Q7.17 12.14 7.51 12.14H11.52Q11.89 12.14 12.16 11.89Q12.43 11.63 12.43 11.26ZM6.62 15.5Q6.62 15.87 6.89 16.13Q7.17 16.39 7.51 16.39H16.49Q16.86 16.39 17.12 16.13Q17.38 15.87 17.38 15.5Q17.38 15.13 17.12 14.88Q16.86 14.62 16.49 14.62H7.51Q7.17 14.62 6.89 14.88Q6.62 15.13 6.62 15.5Z"/></svg></span><b>文档整理</b><span class="s-tag">内置</span></div><p>按主题归档文档，生成摘要与目录。</p></div>
+          <div class="skill-card"><div class="skill-card-top"><span class="ftile sm t-green" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.82 5.26V18.74Q1.82 19.68 2.29 20.46Q2.76 21.24 3.54 21.71Q4.32 22.18 5.26 22.18H18.74Q19.68 22.18 20.46 21.71Q21.24 21.24 21.71 20.46Q22.18 19.68 22.18 18.74V5.26Q22.18 4.32 21.71 3.54Q21.24 2.76 20.46 2.29Q19.68 1.82 18.74 1.82H5.26Q4.32 1.82 3.54 2.29Q2.76 2.76 2.29 3.54Q1.82 4.32 1.82 5.26ZM20.33 8.59H15.89V3.67H18.74Q19.39 3.67 19.86 4.12Q20.33 4.58 20.33 5.26ZM9.77 10.42H14.06V14.59H9.77ZM14.06 20.33H9.77V16.42H14.06ZM7.92 10.42V14.59H3.67V10.42ZM9.77 3.67H14.06V8.59H9.77ZM20.33 10.42V14.59H15.89V10.42ZM7.92 3.67V8.59H3.67V5.26Q3.67 4.58 4.14 4.12Q4.61 3.67 5.26 3.67ZM3.67 16.42H7.92V20.33H5.26Q4.61 20.33 4.14 19.86Q3.67 19.39 3.67 18.74ZM15.89 20.33V16.42H20.33V18.74Q20.33 19.39 19.86 19.86Q19.39 20.33 18.74 20.33Z"/></svg></span><b>表格分析</b><span class="s-tag">内置</span></div><p>读取表格，统计指标并生成图表说明。</p></div>
+        </div>
+        <div class="mtypes"><span>已启用 7 个</span><span>内置 6 个</span></div>
+      </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="mv-note"><span class="mv-note-icon"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.14 15.91 6 12.77Q5.68 12.47 5.69 12.03Q5.69 11.59 6 11.28Q6.31 10.97 6.74 10.96Q7.18 10.96 7.49 11.28L10.48 14.27Q10.59 14.38 10.73 14.38Q10.87 14.37 10.97 14.27L17.01 8.23Q17.32 7.92 17.76 7.92Q18.2 7.92 18.51 8.23Q18.81 8.54 18.81 8.97Q18.81 9.41 18.51 9.72L12.34 15.92Q11.65 16.61 10.75 16.61Q10.32 16.61 9.89 16.42Q9.46 16.24 9.14 15.91ZM0.67 12Q0.67 15.07 2.2 17.68Q3.72 20.28 6.33 21.8Q8.93 23.33 12 23.33Q15.07 23.33 17.68 21.8Q20.28 20.28 21.8 17.68Q23.33 15.07 23.33 12Q23.33 8.91 21.8 6.31Q20.28 3.71 17.69 2.19Q15.09 0.67 12 0.67Q8.91 0.67 6.32 2.19Q3.72 3.71 2.2 6.31Q0.67 8.91 0.67 12Z"/></svg></span><div><b>后台任务运行时</b><span>搜索、文件库、技能商店与设置页各自更新，切过去不用等。</span></div></div>
-  <div class="mv-meta"><div><span>本地文件库</span><b>不联网</b></div><div><span>回答与步骤</span><b>边生成边显示</b></div></div>
 </div></div>
           </div>
         </div>
@@ -1754,16 +1994,34 @@ svg.hi { width: 16px; height: 16px; fill: currentColor; stroke: none; flex: none
         <div class="feature-visual">
           <div class="panel selina-ui">
             <div class="panel-inner">
-<div class="mvis pref-mock">
+<div class="mvis pref-mock" aria-hidden="true">
+  <div class="pref-card">
+    <h4>外观</h4>
+    <div class="appearance-grid">
+      <div class="appearance-tile is-selected">
+        <div class="ap-preview ap-light"><div class="ap-win"><span class="ap-side"><i></i><i></i><i></i></span><span class="ap-body"><i></i><i></i><i></i></span></div></div>
+        <span class="ap-label">浅色</span>
+        <i class="ap-check"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.21 17.83 21.77 7.32Q22.08 7.01 22.08 6.56Q22.08 6.11 21.77 5.79Q21.46 5.46 21 5.46Q20.54 5.45 20.21 5.78L9.81 16.13Q9.67 16.27 9.5 16.27Q9.34 16.26 9.2 16.13L3.77 10.76Q3.45 10.43 3 10.43Q2.55 10.44 2.24 10.75Q1.9 11.06 1.9 11.52Q1.91 11.97 2.24 12.29L7.82 17.82Q8.17 18.17 8.61 18.35Q9.04 18.53 9.5 18.53Q9.97 18.53 10.42 18.35Q10.87 18.17 11.21 17.83Z"/></svg></i>
+      </div>
+      <div class="appearance-tile">
+        <div class="ap-preview ap-dark"><div class="ap-win is-dark"><span class="ap-side"><i></i><i></i><i></i></span><span class="ap-body"><i></i><i></i><i></i></span></div></div>
+        <span class="ap-label">深色</span>
+      </div>
+      <div class="appearance-tile">
+        <div class="ap-preview ap-auto"><div class="ap-win"><span class="ap-side"><i></i><i></i><i></i></span><span class="ap-body"><i></i><i></i><i></i></span></div><div class="ap-win is-dark"><span class="ap-side"><i></i><i></i><i></i></span><span class="ap-body"><i></i><i></i><i></i></span></div></div>
+        <span class="ap-label">自动</span>
+      </div>
+    </div>
+  </div>
+  <div class="pref-card">
+    <h4>主题</h4>
+    <div class="pref-swatch-block"><span class="pref-label">颜色</span><div class="theme-swatches" aria-hidden="true"><i class="sw multi on"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.21 17.83 21.77 7.32Q22.08 7.01 22.08 6.56Q22.08 6.11 21.77 5.79Q21.46 5.46 21 5.46Q20.54 5.45 20.21 5.78L9.81 16.13Q9.67 16.27 9.5 16.27Q9.34 16.26 9.2 16.13L3.77 10.76Q3.45 10.43 3 10.43Q2.55 10.44 2.24 10.75Q1.9 11.06 1.9 11.52Q1.91 11.97 2.24 12.29L7.82 17.82Q8.17 18.17 8.61 18.35Q9.04 18.53 9.5 18.53Q9.97 18.53 10.42 18.35Q10.87 18.17 11.21 17.83Z"/></svg></i><i class="sw blue"></i><i class="sw purple"></i><i class="sw pink"></i><i class="sw red"></i><i class="sw orange"></i><i class="sw yellow"></i><i class="sw green"></i><i class="sw gray"></i><i class="sw custom"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.74 11.26V3Q12.74 2.69 12.53 2.47Q12.31 2.26 12 2.26Q11.69 2.26 11.47 2.47Q11.26 2.69 11.26 3V11.26H3Q2.69 11.26 2.47 11.47Q2.26 11.69 2.26 12Q2.26 12.31 2.47 12.53Q2.69 12.74 3 12.74H11.26V21Q11.26 21.31 11.47 21.52Q11.69 21.74 12 21.74Q12.31 21.74 12.53 21.52Q12.74 21.31 12.74 21V12.74H21Q21.31 12.74 21.52 12.53Q21.74 12.31 21.74 12Q21.74 11.69 21.52 11.47Q21.31 11.26 21 11.26Z"/></svg></i></div></div>
+  </div>
   <div class="pref-card">
     <h4>个性化</h4>
     <div class="pref-row"><span class="ftile sm t-yellow" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.44 18.73Q14.25 18.24 13.95 17.88Q13.83 17.67 13.88 17.5Q13.94 17.32 14.16 17.23Q14.38 17.15 14.72 17.16Q16.57 17.29 18.13 16.77Q19.69 16.25 20.74 15.08Q21.79 13.91 22.12 12.13Q22.42 10.47 21.95 8.77Q21.47 7.06 20.62 5.97Q18.44 3.19 15.62 2.3Q12.8 1.41 10.18 1.94Q7.56 2.47 5.92 3.76Q4.17 5.11 2.98 7.17Q1.78 9.22 1.78 12.6Q1.78 14.65 3.06 16.91Q4.33 19.18 6.63 20.7Q8.94 22.22 11.83 22.22Q12.93 22.22 13.64 21.64Q14.36 21.07 14.56 20.24Q14.76 19.41 14.44 18.73ZM18.91 7.28Q19.5 8.07 19.84 9.32Q20.18 10.58 19.98 11.75Q19.64 13.57 18.31 14.35Q16.98 15.13 14.83 14.98Q13.34 14.89 12.52 15.61Q11.7 16.32 11.63 17.36Q11.56 18.4 12.2 19.16Q12.32 19.28 12.41 19.5Q12.44 19.56 12.41 19.7Q12.39 19.83 12.25 19.95Q12.12 20.06 11.83 20.06Q9.56 20.06 7.75 18.88Q5.94 17.71 4.94 15.96Q3.94 14.2 3.94 12.6Q3.94 9.85 4.88 8.22Q5.81 6.6 7.23 5.5Q8.56 4.47 10.61 4.04Q12.65 3.61 14.89 4.32Q17.12 5.03 18.91 7.28ZM5.88 10.14Q5.88 10.73 6.3 11.16Q6.73 11.58 7.32 11.58Q7.91 11.58 8.34 11.16Q8.76 10.73 8.76 10.14Q8.76 9.56 8.34 9.14Q7.91 8.72 7.32 8.72Q6.73 8.72 6.3 9.14Q5.88 9.56 5.88 10.14ZM8.57 6.77Q8.57 7.36 8.98 7.79Q9.4 8.21 9.98 8.21Q10.57 8.21 11 7.79Q11.42 7.36 11.42 6.77Q11.42 6.18 11 5.75Q10.57 5.33 9.98 5.33Q9.4 5.33 8.98 5.75Q8.57 6.18 8.57 6.77ZM12.86 6.77Q12.86 7.36 13.29 7.79Q13.71 8.21 14.3 8.21Q14.88 8.21 15.3 7.79Q15.72 7.36 15.72 6.77Q15.72 6.18 15.3 5.75Q14.88 5.33 14.3 5.33Q13.71 5.33 13.29 5.75Q12.86 6.18 12.86 6.77ZM15.48 10.14Q15.48 10.73 15.9 11.16Q16.33 11.58 16.92 11.58Q17.51 11.58 17.94 11.16Q18.36 10.73 18.36 10.14Q18.36 9.56 17.94 9.14Q17.51 8.72 16.92 8.72Q16.33 8.72 15.9 9.14Q15.48 9.56 15.48 10.14Z"/></svg></span><div><b>外观与主题</b><p>浅色与深色、主题色、图标与液态玻璃</p></div><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 18.23 9.38 12.89 9.5 12.76Q9.79 12.37 9.79 11.88Q9.79 11.25 9.37 10.87L4.1 5.5Q3.79 5.18 3.34 5.18Q2.89 5.18 2.57 5.5Q2.29 5.78 2.27 6.2Q2.25 6.62 2.49 6.96L2.57 7.03L7.35 11.88L2.54 16.7Q2.23 17.02 2.24 17.48Q2.24 17.94 2.56 18.25Q2.95 18.58 3.37 18.57Q3.79 18.57 4.1 18.23Z"/></svg></div>
     <div class="pref-row"><span class="ftile sm t-blue" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.73 7.37Q16.73 7.81 16.42 8.12Q16.11 8.42 15.67 8.42Q15.23 8.42 14.94 8.13Q14.64 7.85 14.62 7.42Q14.64 6.97 14.95 6.64Q15.25 6.31 15.67 6.31Q16.11 6.31 16.42 6.62Q16.73 6.93 16.73 7.37ZM15.67 10.37Q16.61 10.37 17.36 9.84Q18.11 9.3 18.42 8.45H21.58Q22.02 8.45 22.34 8.13Q22.66 7.81 22.66 7.37Q22.66 6.92 22.34 6.61Q22.02 6.29 21.58 6.29H18.42Q18.11 5.44 17.36 4.91Q16.61 4.37 15.67 4.37Q14.71 4.37 13.98 4.91Q13.24 5.44 12.91 6.29H2.4Q1.95 6.29 1.64 6.61Q1.32 6.92 1.32 7.37Q1.32 7.81 1.64 8.13Q1.95 8.45 2.4 8.45H12.91Q13.24 9.3 13.98 9.84Q14.71 10.37 15.67 10.37ZM7.32 16.67Q7.32 16.21 7.64 15.91Q7.96 15.6 8.4 15.6Q8.83 15.6 9.14 15.9Q9.45 16.2 9.46 16.67Q9.45 17.11 9.13 17.41Q8.82 17.71 8.4 17.71Q7.96 17.71 7.64 17.41Q7.32 17.1 7.32 16.67ZM8.4 13.66Q7.44 13.66 6.71 14.2Q5.97 14.73 5.64 15.58H2.4Q1.95 15.58 1.64 15.89Q1.32 16.21 1.32 16.66Q1.32 17.1 1.64 17.42Q1.95 17.74 2.4 17.74H5.64Q5.97 18.59 6.71 19.12Q7.44 19.66 8.4 19.66Q9.34 19.66 10.09 19.12Q10.83 18.59 11.15 17.74H21.58Q22.02 17.74 22.34 17.42Q22.66 17.1 22.66 16.66Q22.66 16.21 22.34 15.89Q22.02 15.58 21.58 15.58H11.15Q10.83 14.73 10.09 14.2Q9.34 13.66 8.4 13.66Z"/></svg></span><div><b>界面与字体</b><p>显示大小、字体、字号与字重</p></div><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 18.23 9.38 12.89 9.5 12.76Q9.79 12.37 9.79 11.88Q9.79 11.25 9.37 10.87L4.1 5.5Q3.79 5.18 3.34 5.18Q2.89 5.18 2.57 5.5Q2.29 5.78 2.27 6.2Q2.25 6.62 2.49 6.96L2.57 7.03L7.35 11.88L2.54 16.7Q2.23 17.02 2.24 17.48Q2.24 17.94 2.56 18.25Q2.95 18.58 3.37 18.57Q3.79 18.57 4.1 18.23Z"/></svg></div>
     <div class="pref-row"><span class="ftile sm t-green" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 4.25V19.75Q2.81 20.68 3.28 21.46Q3.74 22.25 4.52 22.7Q5.3 23.16 6.22 23.16H17.76Q18.69 23.16 19.48 22.7Q20.26 22.25 20.73 21.46Q21.19 20.68 21.19 19.75V7.18L14.83 0.84H6.22Q5.3 0.84 4.52 1.3Q3.74 1.77 3.28 2.55Q2.81 3.34 2.81 4.25ZM14.88 6.45V3.38L18.6 7.1H15.5Q15.24 7.1 15.06 6.91Q14.88 6.72 14.88 6.45ZM4.63 19.75V4.25Q4.63 3.58 5.09 3.12Q5.55 2.66 6.22 2.66H13.06V6.48Q13.06 7.15 13.38 7.71Q13.7 8.26 14.25 8.58Q14.81 8.9 15.48 8.9H19.34V19.75Q19.34 20.42 18.88 20.88Q18.43 21.34 17.76 21.34H6.22Q5.55 21.34 5.09 20.88Q4.63 20.42 4.63 19.75ZM12.43 11.26Q12.43 10.89 12.16 10.62Q11.89 10.34 11.52 10.34H7.51Q7.17 10.34 6.89 10.62Q6.62 10.89 6.62 11.26Q6.62 11.63 6.89 11.89Q7.17 12.14 7.51 12.14H11.52Q11.89 12.14 12.16 11.89Q12.43 11.63 12.43 11.26ZM6.62 15.5Q6.62 15.87 6.89 16.13Q7.17 16.39 7.51 16.39H16.49Q16.86 16.39 17.12 16.13Q17.38 15.87 17.38 15.5Q17.38 15.13 17.12 14.88Q16.86 14.62 16.49 14.62H7.51Q7.17 14.62 6.89 14.88Q6.62 15.13 6.62 15.5Z"/></svg></span><div><b>对话与代码显示</b><p>对话选项、思考过程与代码外观</p></div><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 18.23 9.38 12.89 9.5 12.76Q9.79 12.37 9.79 11.88Q9.79 11.25 9.37 10.87L4.1 5.5Q3.79 5.18 3.34 5.18Q2.89 5.18 2.57 5.5Q2.29 5.78 2.27 6.2Q2.25 6.62 2.49 6.96L2.57 7.03L7.35 11.88L2.54 16.7Q2.23 17.02 2.24 17.48Q2.24 17.94 2.56 18.25Q2.95 18.58 3.37 18.57Q3.79 18.57 4.1 18.23Z"/></svg></div>
-  </div>
-  <div class="pref-card">
-    <h4>代码</h4>
-    <div class="pref-row"><span class="ftile sm t-blue" aria-hidden="true"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 23.33H16.69Q15.79 23.07 15.05 22.51Q14.31 21.94 13.83 21.14H6Q5.5 21.14 5.17 20.82Q4.85 20.5 4.85 19.99V3.98Q4.85 3.47 5.17 3.15Q5.5 2.83 6 2.83H18Q18.53 2.83 18.86 3.15Q19.18 3.47 19.18 3.98V13.2Q20.36 13.39 21.34 14.16V3.98Q21.34 3.08 20.89 2.31Q20.45 1.55 19.68 1.1Q18.91 0.65 18 0.65H6Q5.1 0.65 4.33 1.1Q3.57 1.55 3.12 2.31Q2.66 3.08 2.66 3.98V19.99Q2.66 20.89 3.12 21.66Q3.57 22.43 4.33 22.88Q5.1 23.33 6 23.33ZM17.52 7.01Q17.52 6.58 17.22 6.27Q16.92 5.95 16.49 5.95H7.54Q7.11 5.95 6.8 6.27Q6.5 6.58 6.5 7.01Q6.5 7.44 6.8 7.74Q7.11 8.04 7.54 8.04H16.49Q16.92 8.04 17.22 7.74Q17.52 7.44 17.52 7.01ZM14.35 11.16Q14.35 10.73 14.05 10.43Q13.75 10.13 13.32 10.13H7.54Q7.11 10.13 6.8 10.43Q6.5 10.73 6.5 11.16Q6.5 11.59 6.8 11.89Q7.11 12.19 7.54 12.19H13.32Q13.75 12.19 14.05 11.89Q14.35 11.59 14.35 11.16ZM22.03 18.29Q22.03 17.26 21.51 16.38Q20.99 15.49 20.1 14.97Q19.22 14.45 18.19 14.45Q17.15 14.45 16.27 14.97Q15.38 15.49 14.87 16.38Q14.35 17.26 14.35 18.29Q14.35 19.33 14.87 20.21Q15.38 21.1 16.27 21.62Q17.15 22.13 18.19 22.13Q18.8 22.13 19.35 21.94Q19.9 21.75 20.38 21.42L22.14 23.17Q22.39 23.45 22.77 23.45Q23.14 23.45 23.46 23.18Q23.74 22.91 23.73 22.52Q23.71 22.12 23.44 21.85L21.61 20Q22.03 19.12 22.03 18.29ZM18.19 16.13Q18.78 16.13 19.27 16.41Q19.77 16.69 20.06 17.19Q20.35 17.69 20.35 18.29Q20.35 19.2 19.72 19.82Q19.09 20.45 18.19 20.45Q17.27 20.45 16.65 19.83Q16.03 19.21 16.03 18.29Q16.03 17.36 16.65 16.74Q17.27 16.13 18.19 16.13Z"/></svg></span><div><b>代码外观</b><p>代码主题、字体与字号</p></div><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 18.23 9.38 12.89 9.5 12.76Q9.79 12.37 9.79 11.88Q9.79 11.25 9.37 10.87L4.1 5.5Q3.79 5.18 3.34 5.18Q2.89 5.18 2.57 5.5Q2.29 5.78 2.27 6.2Q2.25 6.62 2.49 6.96L2.57 7.03L7.35 11.88L2.54 16.7Q2.23 17.02 2.24 17.48Q2.24 17.94 2.56 18.25Q2.95 18.58 3.37 18.57Q3.79 18.57 4.1 18.23Z"/></svg></div>
   </div>
 </div></div>
           </div>
