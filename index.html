@@ -2580,7 +2580,7 @@ svg.hi { fill: currentColor; stroke: none; }
         <a class="btn-pill" href="#download">下载 macOS 版</a>
         <a class="btn-ghost" href="#changelog">查看更新日志</a>
       </p>
-      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>568 MB</span></p>
+      <p class="hero-meta">macOS 27.0 或更高版本 · Apple 芯片 Mac · 约 <span data-feed-size>569 MB</span></p>
     </div>
 
     <div class="wrap hero-stage">
@@ -3150,10 +3150,10 @@ svg.hi { fill: currentColor; stroke: none; }
         <dl class="dl-specs">
           <div><dt>版本</dt><dd data-feed-version>2.1.8</dd></div>
           <div><dt>发布日期</dt><dd data-feed-date>2026-12-30</dd></div>
-          <div><dt>大小</dt><dd data-feed-size>568 MB</dd></div>
-          <div><dt>构建号</dt><dd data-feed-build>build 2026123032</dd></div>
+          <div><dt>大小</dt><dd data-feed-size>569 MB</dd></div>
+          <div><dt>构建号</dt><dd data-feed-build>build 2026123034</dd></div>
         </dl>
-        <p class="dl-sha">SHA-256 <code data-feed-sha>971b92c386196755e5cc755bf3e0c8bcfacd8f458bdc95b94979cc364eaf912b</code></p>
+        <p class="dl-sha">SHA-256 <code data-feed-sha>9a04dbefe8684f13e87c28247f9d3b32647b7bc05fb113a31dbe5de1d0004b61</code></p>
         <p class="dl-notes">模型不随安装包分发。在「设置 → 模型管理」中下载本地模型或接入 API。</p>
       </div>
     </div>
@@ -3181,10 +3181,10 @@ svg.hi { fill: currentColor; stroke: none; }
     {
       "version": "2.1.8",
       "channel": "stable",
-      "build": "2026123032",
+      "build": "2026123034",
       "published_at": "2026-12-30",
-      "size_bytes": 595390128,
-      "sha256": "971b92c386196755e5cc755bf3e0c8bcfacd8f458bdc95b94979cc364eaf912b",
+      "size_bytes": 596516285,
+      "sha256": "9a04dbefe8684f13e87c28247f9d3b32647b7bc05fb113a31dbe5de1d0004b61",
       "download_url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8.dmg",
       "summary": "Selina 2.1.8 新增指向网页元素和预览内容提问，文件预览支持文件更新提示与原地修改，改用新版思考，执行计划并入思考过程，反馈可直接提交到 GitHub Issue。",
       "highlights": [
@@ -3208,7 +3208,9 @@ svg.hi { fill: currentColor; stroke: none; }
           "items": [
             "新增 浏览器与文件预览支持指向网页元素、图片或 PDF 提问，自动带入元素信息、截图、页面地址与文件路径。",
             "新增 文件被修改后，预览顶部提示「刷新以查看最新内容」。",
-            "优化 让 Selina 修改已有文件时直接写回原文件并自动备份、可撤销；每个对话保留自己的预览与浏览器标签页，切换页面或对话不丢失编辑内容、缩放与浏览进度；预览和浏览器面板的展开与收起跟随进程侧栏。"
+            "优化 让 Selina 修改已有文件时直接写回原文件并自动备份、可撤销；每个对话保留自己的预览与浏览器标签页，切换页面或对话不丢失编辑内容、缩放与浏览进度；预览和浏览器面板的展开与收起跟随进程侧栏。",
+            "优化 修改网页或 HTML 文件后，默认在内置浏览器打开并截图检查页面效果。",
+            "新增 文件预览和内置浏览器支持宽屏浏览，点按预览区顶部的按钮即可占满整个窗口，再次点按还原。"
           ]
         },
         {
@@ -3219,7 +3221,8 @@ svg.hi { fill: currentColor; stroke: none; }
             "优化 执行计划并入思考过程：模型思考、新增任务与任务执行结果按先后顺序显示在同一条时间线里，任务清单每一项都可向 Selina 询问，完成后显示为「执行结果」。",
             "新增 效能档位改为低、中、高、最高四档，点按模型胶囊后在二级面板中选择档位并开关「思考」；本机模型最高档按高档执行并给出说明。",
             "优化 API 模型与本机模型使用各自适配的效能与思考策略，不支持深度思考的模型会说明已按常规规划与校验执行；API 模型遇到限流或服务暂时不可用时按建议时间等待后自动重试，本机模型出错时直接提示，并在每次回答前按上下文窗口预留输出长度，长对话先省略较早内容，不再中断或截断。",
-            "修复 收起思考过程后又被自动展开、模型浮窗内容变宽或变窄时左右跳动，以及进程面板任务圆圈被裁切、长路径超出卡片边界等显示问题。"
+            "修复 收起思考过程后又被自动展开、模型浮窗内容变宽或变窄时左右跳动，以及进程面板任务圆圈被裁切、长路径超出卡片边界等显示问题。",
+            "新增 发送的截图和图片显示在消息气泡上方，点按可以查看原图；其他附件显示为文件卡片。"
           ]
         },
         {
@@ -3250,31 +3253,32 @@ svg.hi { fill: currentColor; stroke: none; }
             "优化 只读探索与写入分开计步，达到只读上限时暂停，可继续执行写入、调整计划或结束任务；继续执行会接着暂停时的进度，暂停时说明原因并显示已修改的文件和验证结果；执行计划中的「需要权限」可展开，逐项授权或拒绝。",
             "修复 点按停止后仍显示任务已完成的结果、向上翻看历史时新内容把对话拉回底部、刷新或切换对话后任务状态不一致，以及等待确认时反复弹出确认框、正文重复出现「等待你确认」的问题。",
             "修复 反复调用相同或相近的工具、工具结果没有带入下一步、写代码时误报文件夹不存在、命令超时转入后台后后续命令停住，以及新对话读取旧对话的文件与记忆等问题。",
-            "修复 API 模型在确认权限后提示「模型没有返回内容」的问题。"
+            "修复 API 模型在确认权限后提示「模型没有返回内容」的问题。",
+            "修复 达到步数上限暂停时，回答中重复列出大量操作步骤的问题。"
           ]
         }
       ],
       "deltas": [
         {
-          "from_version": "2.1.6",
-          "from_build": "2026122910",
-          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.6.delta.tar.xz",
-          "size_bytes": 11120560,
-          "sha256": "a0c1f0cec9075ad0f8c895c3849aa9e4a253344b3e1b3e1c0b6c9e244dca46ad"
-        },
-        {
           "from_version": "2.1.7",
           "from_build": "2026122914",
           "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.7.delta.tar.xz",
-          "size_bytes": 10646600,
-          "sha256": "812db4c3fe0c4ab29c6d8bd37537aad3a85dc32c61857603c3182df0201f4172"
+          "size_bytes": 10681052,
+          "sha256": "a59dd6b7d4431827a0336de4451b1e7bba0f26912dc88f0b171d081516753d06"
+        },
+        {
+          "from_version": "2.1.6",
+          "from_build": "2026122910",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-from-2.1.6.delta.tar.xz",
+          "size_bytes": 11154388,
+          "sha256": "857452689bdc59fc60ac065becefdfcbc5a10ae6ccfa70996e87c732584f6523"
         },
         {
           "from_version": "2.1.8",
-          "from_build": "2026123031",
-          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-2026123032-from-2.1.8-2026123031.delta.tar.xz",
-          "size_bytes": 10484872,
-          "sha256": "63f87625d48c420bf4fdf435d23257b318dbf7bb496a7ecaf1149731321822b0"
+          "from_build": "2026123032",
+          "url": "https://github.com/younggpt0427/selina/releases/download/v2.1.8/Selina-2.1.8-2026123034-from-2.1.8-2026123032.delta.tar.xz",
+          "size_bytes": 10304584,
+          "sha256": "d3e7d339851e9e97ee8099b59d14d61dddacd95ee35ef51ea794452cef1452c6"
         }
       ]
     },
